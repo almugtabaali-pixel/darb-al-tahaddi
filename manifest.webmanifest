@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "درب التحدّي | المسابقة السودانية",
+  "short_name": "درب التحدّي",
+  "description": "مسابقة سودانية متنوعة بين فريقين",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2422",
+  "theme_color": "#0b2422",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

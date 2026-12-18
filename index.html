@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درب التحدّي | المسابقة السودانية المباشرة</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root {
+--bg-primary: #0F172A;
+--bg-secondary: #1E293B;
+--text-primary: #F8FAFC;
+--text-secondary: #94A3B8;
+--accent-primary: #3B82F6;
+--accent-secondary: #EC4899;
+--success: #10B981;
+--warning: #F59E0B;
+--error: #EF4444;
+}
+
+body {
+font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: radial-gradient(circle at 12% 8%, rgba(16,185,129,.20), transparent 28%), radial-gradient(circle at 90% 92%, rgba(246,200,95,.16), transparent 30%), linear-gradient(145deg, #071b1a 0%, #102c2b 48%, #101827 100%);
+color: var(--text-primary);
+min-height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+box-sizing: border-box;
+padding: 1rem;
+}
+
+.container {
+width: 100%;
+max-width: 600px;
+background: linear-gradient(160deg, rgba(30,41,59,.97), rgba(13,36,35,.98));
+border: 1px solid rgba(246,200,95,.28);
+border-radius: 24px;
+padding: 2rem;
+box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+text-align: center;
+}
+
+h1 {
+font-size: 2.2rem;
+margin-bottom: 0.5rem;
+background: linear-gradient(45deg, #F6C85F, #36C99A, #60A5FA);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+p {
+color: var(--text-secondary);
+margin-bottom: 2rem;
+}
+
+.btn {
+background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+color: white;
+border: none;
+padding: 1rem 2.5rem;
+font-size: 1.15rem;
+font-weight: bold;
+border-radius: 9999px;
+cursor: pointer;
+width: 100%;
+margin-bottom: 1rem;
+box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-outline {
+background: transparent;
+border: 2px solid var(--accent-primary);
+color: var(--text-primary);
+}
+
+.btn-outline:hover {
+background: rgba(59, 130, 246, 0.1);
+}
+
+input {
+width: calc(100% - 2rem);
+padding: 1rem;
+border-radius: 12px;
+border: 2px solid #334155;
+background: #0F172A;
+color: white;
+font-size: 1.2rem;
+text-align: center;
+margin-bottom: 1rem;
+outline: none;
+}
+
+input:focus {
+border-color: var(--accent-primary);
+}
+
+.screen {
+display: none;
+}
+
+.active {
+display: block;
+animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.room-code {
+font-size: 3.5rem;
+font-weight: 900;
+color: var(--accent-primary);
+letter-spacing: 12px;
+margin: 2rem 0;
+background: rgba(15, 23, 42, 0.8);
+padding: 1rem;
+border-radius: 16px;
+border: 2px dashed var(--accent-primary);
+cursor: pointer;
+}
+
+/* لوحة السباق المباشر بين المتسابقين */
+.race-board{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:0 0 1rem}
+.racer{background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(30,41,59,.9));border:1px solid #475569;border-radius:16px;padding:.8rem .65rem;min-width:0;transition:background .45s,border-color .45s,box-shadow .45s}
+.racer-name{font-weight:900;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.35rem}
+.racer-score{font-size:1.7rem;font-weight:900;line-height:1.2}
+.racer-status{font-size:.75rem;color:#cbd5e1;min-height:1.2rem;margin:.2rem 0 .5rem}
+.track{height:12px;background:#0b1220;border-radius:99px;overflow:hidden;border:1px solid #ffffff22}
+.track-fill{height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1),background .4s}
+.racer.leading{border-color:#22c55e;box-shadow:0 0 20px #22c55e44}
+.racer.leading .track-fill{background:linear-gradient(90deg,#16a34a,#86efac)}
+.racer.trailing{border-color:#ef4444}
+.racer.trailing .track-fill{background:linear-gradient(90deg,#991b1b,#f87171)}
+.racer.tied .track-fill{background:linear-gradient(90deg,#64748b,#cbd5e1)}
+body.race-winning{background:radial-gradient(circle at 50% 0%,#16a34a66,transparent 48%),linear-gradient(145deg,#052e16,#14532d 55%,#071b1a)!important;transition:background .6s}
+body.race-losing{background:radial-gradient(circle at 50% 0%,#ef444466,transparent 48%),linear-gradient(145deg,#450a0a,#7f1d1d 55%,#180b12)!important;transition:background .6s}
+body.race-winning .container{border-color:#4ade80;box-shadow:0 0 35px #22c55e55}
+body.race-losing .container{border-color:#f87171;box-shadow:0 0 35px #ef444455}
+.race-callout{font-weight:900;border-radius:12px;padding:.55rem;margin-bottom:.75rem;background:#0f172a88;color:#fff}
+@keyframes scorePop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.score-pop{animation:scorePop .45s ease}
+
+#timer {
+font-size: 3rem;
+font-weight: bold;
+color: var(--text-primary);
+margin: 1rem 0;
+width: 100px;
+height: 100px;
+border-radius: 50%;
+border: 4px solid var(--accent-primary);
+display: flex;
+justify-content: center;
+align-items: center;
+margin-left: auto;
+margin-right: auto;
+transition: all 0.3s;
+}
+
+.warning {
+border-color: var(--error) !important;
+color: var(--error) !important;
+animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.05); }
+100% { transform: scale(1); }
+}
+
+.options-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 1rem;
+margin-top: 2rem;
+}
+
+.option-btn {
+background: var(--bg-primary);
+border: 2px solid #334155;
+color: white;
+padding: 1.2rem;
+border-radius: 16px;
+font-size: 1.2rem;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.option-btn:disabled { opacity:.65; cursor:default; }
+.option-btn:hover {
+border-color: var(--accent-primary);
+background: #1E293B;
+}
+
+.score-bar {
+background: #0F172A;
+padding: 1rem;
+border-radius: 12px;
+margin-bottom: 1rem;
+display: flex;
+justify-content: space-around;
+}
+
+.winner-display {
+font-size: 2rem;
+font-weight: bold;
+margin: 2rem 0;
+color: var(--success);
+}
+
+.prize-wheel {
+width: 150px;
+height: 150px;
+border-radius: 50%;
+background: conic-gradient(
+#FF6B6B 0deg 36deg, #4ECDC4 36deg 72deg, #FFE66D 72deg 108deg,
+#1A535C 108deg 144deg, #FF6B6B 144deg 180deg, #4ECDC4 180deg 216deg,
+#FFE66D 216deg 252deg, #1A535C 252deg 288deg, #FF6B6B 288deg 324deg, #4ECDC4 324deg 360deg
+);
+margin: 2rem auto;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 2.5rem;
+font-weight: bold;
+color: white;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+box-shadow: 0 0 20px rgba(0,0,0,0.5);
+transition: transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+.eyebrow{color:#F6C85F;font-weight:800;letter-spacing:1px;margin-bottom:.5rem}
+.subtitle{margin-top:0;line-height:1.8}
+.field-label{display:block;text-align:right;color:#D7E5DE;margin:.5rem .25rem;font-weight:700}
+select{width:100%;box-sizing:border-box;padding:.95rem;margin-bottom:1rem;border-radius:12px;border:2px solid #334155;background:#0F172A;color:white;font-size:1rem;text-align:center}
+.quiz-meta{display:flex;justify-content:space-between;gap:.5rem;color:#F6C85F;font-size:.9rem;font-weight:800;margin:.6rem 0}
+.question-card{background:rgba(7,27,26,.65);border:1px solid rgba(246,200,95,.22);border-radius:18px;padding:1rem}
+.small-note{font-size:.85rem;line-height:1.7;color:#B7C8C0;margin:.5rem 0 1rem}
+@media (max-width: 600px) {
+body { padding: 0.5rem; }
+.container { padding: 1rem; }
+.race-board{gap:.45rem}.racer{padding:.65rem .5rem}.racer-name{font-size:.88rem}.racer-score{font-size:1.45rem}
+h1 { font-size: 1.6rem; }
+.room-code { font-size: 2rem; }
+}
+</style>
+
+<meta name="theme-color" content="#0b2422">
+<meta name="description" content="درب التحدّي: مسابقة سودانية متنوعة بين فريقين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+</head>
+<body>
+
+<div class="container">
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAEckZjeT--i3S2GYH5HPrjleqC-P5QzIk",
+  authDomain: "trip-quiz-2026.firebaseapp.com",
+  projectId: "trip-quiz-2026",
+  storageBucket: "trip-quiz-2026.firebasestorage.app",
+  messagingSenderId: "2632564625",
+  appId: "1:2632564625:web:b3c33a8a3833e16ede2430",
+  measurementId: "G-3T9VMKX1E5"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+</script>
+
+<div id="screen-home" class="screen active">
+<div class="eyebrow">🇸🇩 تحدّي المعرفة السودانية والعامة</div>
+<h1>درب التحدّي</h1>
+<p class="subtitle">ثقافة سودانية، تراث، تاريخ، رياضة، فن، أمثال، ألغاز ومعلومات عامة… فريق ضد فريق!</p>
+<input type="text" id="host-name" placeholder="أدخل اسم فريقك">
+<label class="field-label" for="quiz-category">اختار نوع التحدّي</label>
+<select id="quiz-category">
+<option value="all">خلطة سودانية متنوعة – من كل حاجة</option>
+<option value="السودان">السودان والجغرافيا</option>
+<option value="التراث">التراث والأكل والعادات</option>
+<option value="التاريخ">التاريخ والحضارة</option>
+<option value="الرياضة">الرياضة السودانية</option>
+<option value="الفن">الفن والموسيقى</option>
+<option value="اللغة">الكلام السوداني والأمثال</option>
+<option value="ألغاز">ألغاز وذكاء</option>
+<option value="معلومات">معلومات عامة</option>
+</select>
+<p class="small-note">كل جولة 15 سؤالاً عشوائياً، 20 ثانية للسؤال، والإجابة الصحيحة = 10 نقاط.</p>
+<button class="btn" onclick="createRoom()">إنشاء غرفة جديدة</button>
+<button class="btn btn-outline" onclick="showScreen('screen-join')">الانضمام لغرفة</button>
+</div>
+
+<div id="screen-join" class="screen">
+<h1>انضمام للمسابقة</h1>
+<p>أدخل كود الغرفة المكون من 4 أرقام</p>
+<input type="text" id="join-name" placeholder="أدخل اسم فريقك">
+<input type="text" id="room-code-input" placeholder="0 0 0 0" maxlength="4">
+<button class="btn" onclick="joinRoom()">الدخول للغرفة</button>
+<button class="btn btn-outline" onclick="showScreen('screen-home')">الرجوع</button>
+</div>
+
+<div id="screen-waiting" class="screen">
+<h1>بانتظار الفريق الآخر...</h1>
+<p>شارك هذا الكود مع الفريق المنافس للبدء</p>
+<div class="room-code" id="display-code" onclick="copyCode()">---</div>
+<p id="player-count">جاري الاتصال...</p>
+</div>
+
+<div id="screen-quiz" class="screen">
+<div class="race-board" aria-live="polite">
+  <div class="racer tied" id="my-racer">
+    <div class="racer-name" id="my-team-name">فريقك</div>
+    <div class="racer-score" id="my-score">0</div>
+    <div class="racer-status" id="my-racer-status">جاهز للتحدّي</div>
+    <div class="track"><div class="track-fill" id="my-track-fill"></div></div>
+  </div>
+  <div class="racer tied" id="opp-racer">
+    <div class="racer-name" id="opp-team-name">الفريق المنافس</div>
+    <div class="racer-score" id="opp-score">0</div>
+    <div class="racer-status" id="opp-racer-status">جاهز للتحدّي</div>
+    <div class="track"><div class="track-fill" id="opp-track-fill"></div></div>
+  </div>
+</div>
+<div class="race-callout" id="race-callout">المنافسة بدأت… ورّونا الهمة!</div>
+<div class="quiz-meta"><span id="question-counter">السؤال 1 من 15</span><span id="question-category">التحدّي</span></div>
+<div id="timer">20</div>
+<div class="question-card"><h2 id="question-text">تحميل السؤال...</h2></div>
+<div class="options-grid" id="options-container"></div>
+</div>
+
+<div id="screen-result" class="screen">
+<h1>النتيجة النهائية</h1>
+<div class="winner-display" id="winner-text">بانتظار النتيجة...</div>
+<div class="prize-wheel" id="prize-number">?</div>
+<button class="btn" id="claim-prize-btn" onclick="claimPrize()" style="display: none;">استلام الجائزة!</button>
+<button class="btn btn-outline" onclick="finishAndReturnHome()">إنهاء الجولة والعودة للرئيسية</button>
+</div>
+</div>
+
+<script>
+const questionBank = [
+{cat:"السودان",type:"جغرافيا",q:"ما عاصمة السودان؟",options:["الخرطوم","بورتسودان","كسلا","الأبيض"],a:0},
+{cat:"السودان",type:"جغرافيا",q:"أي مدينة سودانية تقع على ساحل البحر الأحمر؟",options:["نيالا","بورتسودان","سنار","الدمازين"],a:1},
+{cat:"السودان",type:"جغرافيا",q:"ما النهران اللذان يلتقيان في الخرطوم؟",options:["النيل الأزرق والنيل الأبيض","النيل والعطبرة","الرهد والدندر","النيل والبحر الأحمر"],a:0},
+{cat:"السودان",type:"جغرافيا",q:"في أي ولاية تقع أهرامات مروي؟",options:["ولاية نهر النيل","ولاية الجزيرة","ولاية كسلا","ولاية البحر الأحمر"],a:0},
+{cat:"السودان",type:"جغرافيا",q:"بماذا تشتهر كسلا في منظرها الطبيعي؟",options:["جبل التاكا","جبل مرة","جبل البركل","جبل أولياء"],a:0},
+{cat:"السودان",type:"جغرافيا",q:"أين تقع محمية الدندر؟",options:["شرق السودان","شمال دارفور","ولاية الخرطوم","غرب كردفان"],a:0},
+{cat:"السودان",type:"جغرافيا",q:"أي مدينة سودانية تشتهر بالميناء البحري الرئيسي؟",options:["بورتسودان","الأبيض","كوستي","سنجة"],a:0},
+{cat:"السودان",type:"صح أم خطأ",q:"صح أم خطأ: سواكن مدينة تاريخية على ساحل البحر الأحمر.",options:["صح","خطأ"],a:0},
+{cat:"التراث",type:"مطبخ سوداني",q:"ما اسم الخبز السوداني الرقيق المصنوع غالباً من الذرة؟",options:["الكسرة","الفتة","الرقاق","التميس"],a:0},
+{cat:"التراث",type:"مشروبات",q:"ما المشروب المعروف بلونه الأحمر ويُحضّر من الكركديه؟",options:["الحلو مر","الكركدي","الآبري","التبلدي"],a:1},
+{cat:"التراث",type:"عادات",q:"ما اسم أداة تحضير القهوة السودانية؟",options:["الجبنة","البراد","الدلو","المصفاة"],a:0},
+{cat:"التراث",type:"مطبخ سوداني",q:"أي مما يلي من أشهر أكلات الفطور السوداني؟",options:["الفول","السوشي","الباييلا","التاكو"],a:0},
+{cat:"التراث",type:"تراث",q:"ما اسم رقصة شعبية سودانية معروفة في جبال النوبة؟",options:["الكمبلا","الدبكة","الفلامنكو","السالسا"],a:0},
+{cat:"التراث",type:"صح أم خطأ",q:"صح أم خطأ: الجبنة اسم لأداة تحضير القهوة في السودان.",options:["صح","خطأ"],a:0},
+{cat:"التاريخ",type:"تاريخ",q:"في أي عام نال السودان استقلاله؟",options:["1956","1945","1969","1972"],a:0},
+{cat:"التاريخ",type:"حضارة",q:"ما اسم المملكة القديمة المرتبطة بأهرامات مروي؟",options:["مملكة كوش","مملكة سبأ","مملكة الأنباط","مملكة قرطاج"],a:0},
+{cat:"التاريخ",type:"تاريخ",q:"ما اسم السلطنة التاريخية التي اتخذت سنار مركزاً لها؟",options:["سلطنة الفونج","سلطنة عُمان","الدولة الأموية","الدولة الفاطمية"],a:0},
+{cat:"التاريخ",type:"حضارة",q:"أي موقع أثري سوداني يرتبط بالملك تهارقا؟",options:["جبل البركل","أهرامات الجيزة","البتراء","قرطاج"],a:0},
+{cat:"التاريخ",type:"تاريخ",q:"ما اسم الثورة التي ارتبطت بالإمام محمد أحمد المهدي؟",options:["الثورة المهدية","الثورة الفرنسية","الثورة الصناعية","ثورة 1919"],a:0},
+{cat:"التاريخ",type:"صح أم خطأ",q:"صح أم خطأ: استقل السودان عام 1956.",options:["صح","خطأ"],a:0},
+{cat:"الرياضة",type:"كرة قدم",q:"في أي عام فاز السودان بكأس الأمم الإفريقية لكرة القدم؟",options:["1970","1986","1998","2008"],a:0},
+{cat:"الرياضة",type:"كرة قدم",q:"ما الناديان المعروفان بالتنافس الكروي الكبير في أم درمان؟",options:["الهلال والمريخ","الأهلي والزمالك","ليفربول ومانشستر","برشلونة وريال مدريد"],a:0},
+{cat:"الرياضة",type:"كرة قدم",q:"كم لاعباً يبدأ به فريق كرة القدم داخل الملعب؟",options:["11","9","10","12"],a:0},
+{cat:"الرياضة",type:"صح أم خطأ",q:"صح أم خطأ: فاز السودان بكأس الأمم الإفريقية عام 1970.",options:["صح","خطأ"],a:0},
+{cat:"الفن",type:"موسيقى",q:"من الفنان السوداني المعروف بلقب فنان أفريقيا؟",options:["محمد وردي","عبد الحليم حافظ","صباح فخري","فريد الأطرش"],a:0},
+{cat:"الفن",type:"موسيقى",q:"من صاحب أغنية «إزيكم كيفنكم» المشهورة؟",options:["سيد خليفة","محمد الأمين","الكابلي","أبو عركي البخيت"],a:0},
+{cat:"الفن",type:"موسيقى",q:"أي فرقة سودانية نسائية اشتهرت باسم البلابل؟",options:["البلابل","الأصدقاء","العقد الفريد","طيور الجنة"],a:0},
+{cat:"اللغة",type:"كلام سوداني",q:"في الكلام السوداني الدارج، كلمة «زول» تعني غالباً:",options:["شخص أو إنسان","شارع","طعام","سيارة"],a:0},
+{cat:"اللغة",type:"كلام سوداني",q:"ما المقصود بكلمة «هسع» في اللهجة السودانية؟",options:["الآن","غداً","أمس","بعد سنة"],a:0},
+{cat:"اللغة",type:"كلام سوداني",q:"ماذا تعني كلمة «كدي» في استعمال سوداني شائع؟",options:["من فضلك/لحظة أو جرّب","بعيد جداً","مستحيل","انتهى الأمر"],a:0},
+{cat:"اللغة",type:"مثل",q:"أكمل المثل: «الماعندو قديم…»",options:["ما عندو جديد","ما عندو بيت","ما عندو طريق","ما عندو كلام"],a:0},
+{cat:"ألغاز",type:"لغز",q:"شيء كلما أخذت منه كبر، ما هو؟",options:["الحفرة","البحر","الظل","الكتاب"],a:0},
+{cat:"ألغاز",type:"لغز",q:"له أسنان ولا يعض، ما هو؟",options:["المشط","الأسد","التمساح","المنشار"],a:0},
+{cat:"ألغاز",type:"لغز",q:"ما الشيء الذي يكتب ولا يقرأ؟",options:["القلم","الطالب","المعلم","الكتاب"],a:0},
+{cat:"ألغاز",type:"لغز",q:"ما العدد التالي: 2، 4، 8، 16، ؟",options:["32","24","18","20"],a:0},
+{cat:"معلومات",type:"علوم",q:"كم عدد ألوان قوس قزح التقليدية؟",options:["7","5","6","8"],a:0},
+{cat:"معلومات",type:"علوم",q:"ما الكوكب المعروف بالكوكب الأحمر؟",options:["المريخ","الزهرة","زحل","عطارد"],a:0},
+{cat:"معلومات",type:"علوم",q:"ما العضو الذي يضخ الدم في جسم الإنسان؟",options:["القلب","الرئة","الكبد","المعدة"],a:0},
+{cat:"معلومات",type:"جغرافيا",q:"ما أكبر محيط على سطح الأرض؟",options:["المحيط الهادئ","الأطلسي","الهندي","المتجمد الشمالي"],a:0},
+{cat:"معلومات",type:"صح أم خطأ",q:"صح أم خطأ: النحل يساعد في تلقيح كثير من النباتات.",options:["صح","خطأ"],a:0}
+];
+
+let currentRoomCode = null;
+let isHost = false;
+let myTeam = '';
+let oppTeam = '';
+let myScore = 0;
+let oppScore = 0;
+let currentQuestionIndex = -1;
+let unsubscribe = null;
+let timerInterval = null;
+let soundCtx = null;
+let isAnswered = false;
+let activeQuestions = [];
+let questionDeadline = null;
+let resumeInProgress = false;
+const SESSION_KEY = 'darb_al_tahaddi_active_session_v2';
+const QUESTION_SECONDS = 20;
+const QUESTIONS_PER_MATCH = 15;
+function saveSession(){
+  if(!currentRoomCode) return;
+  try{localStorage.setItem(SESSION_KEY, JSON.stringify({roomCode:currentRoomCode,isHost,myTeam}));}catch(e){console.warn('تعذر حفظ الجولة محلياً',e);}
+}
+function clearSavedSession(){try{localStorage.removeItem(SESSION_KEY);}catch(e){}}
+function setSessionFromData(data){
+  if(Array.isArray(data.quizQuestions) && data.quizQuestions.length) activeQuestions=data.quizQuestions;
+  questionDeadline=Number(data.questionDeadline)||((Number(data.questionStartedAt)||Date.now())+QUESTION_SECONDS*1000);
+}
+function shuffled(list){
+ const copy=[...list];
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ return copy;
+}
+function makeQuestionSet(){
+ const category=document.getElementById('quiz-category')?.value||'all';
+ const pool=category==='all'?questionBank:questionBank.filter(q=>q.cat===category);
+ return shuffled(pool).slice(0,Math.min(QUESTIONS_PER_MATCH,pool.length));
+}
+
+function initAudio() {
+if (!soundCtx) soundCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTick(freq = 800) {
+try {
+initAudio();
+if(soundCtx.state==='suspended') soundCtx.resume();
+const osc = soundCtx.createOscillator();
+const gain = soundCtx.createGain();
+osc.connect(gain); gain.connect(soundCtx.destination);
+osc.type = 'square';
+osc.frequency.setValueAtTime(freq, soundCtx.currentTime);
+gain.gain.setValueAtTime(0.1, soundCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.01, soundCtx.currentTime + 0.1);
+osc.start(); osc.stop(soundCtx.currentTime + 0.1);
+} catch(e) { console.debug('تعذر تشغيل صوت العدّاد',e); }
+}
+
+function playBell() {
+try {
+initAudio();
+if(soundCtx.state==='suspended') soundCtx.resume();
+const osc = soundCtx.createOscillator();
+const gain = soundCtx.createGain();
+osc.connect(gain); gain.connect(soundCtx.destination);
+osc.type = 'sine';
+osc.frequency.setValueAtTime(523.25, soundCtx.currentTime);
+gain.gain.setValueAtTime(0.3, soundCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.01, soundCtx.currentTime + 1.5);
+osc.start(); osc.stop(soundCtx.currentTime + 1.5);
+} catch(e) { console.debug('تعذر تشغيل الجرس',e); }
+}
+
+let previousScores = null;
+let previousLead = 'tie';
+function playTone(freq, duration=.16, type='sine', volume=.12, delay=0){
+  try{
+    initAudio();
+    if(soundCtx.state==='suspended') soundCtx.resume();
+    const osc=soundCtx.createOscillator(), gain=soundCtx.createGain();
+    osc.type=type; osc.frequency.setValueAtTime(freq,soundCtx.currentTime+delay);
+    gain.gain.setValueAtTime(.001,soundCtx.currentTime+delay);
+    gain.gain.exponentialRampToValueAtTime(volume,soundCtx.currentTime+delay+.02);
+    gain.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+delay+duration);
+    osc.connect(gain); gain.connect(soundCtx.destination);
+    osc.start(soundCtx.currentTime+delay); osc.stop(soundCtx.currentTime+delay+duration+.02);
+  }catch(e){console.debug('الصوت غير متاح',e)}
+}
+function playCorrect(){[660,880,1100].forEach((f,i)=>playTone(f,.18,'sine',.13,i*.09));}
+function playWrong(){[260,190].forEach((f,i)=>playTone(f,.22,'triangle',.16,i*.13));}
+function playLeadChange(){[523,659,784].forEach((f,i)=>playTone(f,.25,'sine',.15,i*.12));}
+function playBigWin(){[523,659,784,1046].forEach((f,i)=>playTone(f,.42,'triangle',.18,i*.16));}
+function updateRaceBoard(data, firstSnapshot=false){
+  const hostScore=data.hostScore||0, joinerScore=data.joinerScore||0;
+  const mine=isHost?hostScore:joinerScore, theirs=isHost?joinerScore:hostScore;
+  const myName=isHost?(data.hostName||myTeam):(data.joinerName||myTeam);
+  const oppName=isHost?(data.joinerName||'الفريق المنافس'):(data.hostName||'الفريق المنافس');
+  document.getElementById('my-team-name').textContent=myName;
+  document.getElementById('opp-team-name').textContent=oppName;
+  document.getElementById('my-score').textContent=mine;
+  document.getElementById('opp-score').textContent=theirs;
+  const max=Math.max(hostScore,joinerScore,10);
+  document.getElementById('my-track-fill').style.width=(mine/max*100)+'%';
+  document.getElementById('opp-track-fill').style.width=(theirs/max*100)+'%';
+  const myCard=document.getElementById('my-racer'), oppCard=document.getElementById('opp-racer');
+  myCard.className='racer'; oppCard.className='racer';
+  const diff=mine-theirs, gap=Math.abs(diff);
+  const callout=document.getElementById('race-callout');
+  document.body.classList.remove('race-winning','race-losing');
+  if(diff>0){myCard.classList.add('leading');oppCard.classList.add('trailing');document.getElementById('my-racer-status').textContent='متقدّم 🟢';document.getElementById('opp-racer-status').textContent='بحاجة للتعويض 🔴';}
+  else if(diff<0){myCard.classList.add('trailing');oppCard.classList.add('leading');document.getElementById('my-racer-status').textContent='بحاجة للتعويض 🔴';document.getElementById('opp-racer-status').textContent='متقدّم 🟢';}
+  else {myCard.classList.add('tied');oppCard.classList.add('tied');document.getElementById('my-racer-status').textContent='تعادل';document.getElementById('opp-racer-status').textContent='تعادل';}
+  if(gap>=10){
+    if(diff>0){document.body.classList.add('race-winning');callout.textContent=`🔥 أنت متقدّم بفارق ${gap} نقطة!`;}
+    else if(diff<0){document.body.classList.add('race-losing');callout.textContent=`⚡ الفريق المنافس متقدّم بفارق ${gap} نقطة! شدّوا الحيل!`;}
+  } else if(diff===0) callout.textContent='🔥 تعادل! كل إجابة ممكن تقلب النتيجة!';
+  else callout.textContent=`المنافسة محتدمة… الفارق ${gap} نقطة فقط!`;
+  const lead=diff>0?'me':diff<0?'opp':'tie';
+  if(!firstSnapshot && previousScores){
+    if(hostScore>previousScores.host || joinerScore>previousScores.joiner){playCorrect();}
+    if(lead!==previousLead && lead!=='tie') playLeadChange();
+  }
+  previousScores={host:hostScore,joiner:joinerScore}; previousLead=lead;
+}
+
+function showScreen(screenId) {
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+document.getElementById(screenId).classList.add('active');
+}
+
+function generateCode() {
+return Math.floor(1000 + Math.random() * 9000).toString();
+}
+
+async function createRoom() {
+myTeam = document.getElementById('host-name').value.trim();
+if (!myTeam) return alert('أدخل اسم فريقك');
+
+isHost = true;
+activeQuestions = makeQuestionSet();
+currentRoomCode = generateCode();
+saveSession();
+document.getElementById('display-code').innerText = currentRoomCode;
+showScreen('screen-waiting');
+
+try {
+await db.collection('rooms').doc(currentRoomCode).set({
+hostName: myTeam,
+hostScore: 0,
+joinerScore: 0,
+hostAnswered: false,
+joinerAnswered: false,
+questionIndex: 0,
+quizQuestions: activeQuestions,
+status: 'waiting',
+turn: 'host',
+questionStartedAt: Date.now(),
+questionDeadline: Date.now() + QUESTION_SECONDS * 1000
+});
+
+listenToGame();
+} catch (e) {
+clearSavedSession();
+console.error(e);
+alert('حدث خطأ في إنشاء الغرفة');
+}
+}
+
+async function copyCode() {
+try {
+await navigator.clipboard.writeText(currentRoomCode);
+alert('تم نسخ الكود!');
+} catch (error) {
+alert('كود الغرفة: ' + currentRoomCode);
+}
+}
+
+async function joinRoom() {
+myTeam = document.getElementById('join-name').value.trim();
+currentRoomCode = document.getElementById('room-code-input').value.trim();
+if (!myTeam || !currentRoomCode) return alert('أدخل الاسم والكود');
+
+isHost = false;
+
+try {
+const doc = await db.collection('rooms').doc(currentRoomCode).get();
+if (!doc.exists) return alert('الغرفة غير موجودة');
+if (doc.data().status !== 'waiting' || doc.data().joinerName) return alert('الغرفة ممتلئة أو بدأت المسابقة بالفعل');
+
+oppTeam = doc.data().hostName;
+await db.collection('rooms').doc(currentRoomCode).update({
+joinerName: myTeam,
+joinerScore: 0,
+joinerAnswered: false,
+hostAnswered: false,
+status: 'playing',
+questionStartedAt: Date.now(),
+questionDeadline: Date.now() + QUESTION_SECONDS * 1000
+});
+saveSession();
+
+showScreen('screen-quiz');
+listenToGame();
+} catch (e) {
+console.error(e);
+alert('حدث خطأ في الانضمام');
+}
+}
+
+function listenToGame() {
+if (unsubscribe) unsubscribe();
+resumeInProgress = false;
+unsubscribe = db.collection('rooms').doc(currentRoomCode).onSnapshot(doc => {
+  if (!doc.exists) {
+    clearSavedSession();
+    showScreen('screen-home');
+    alert('لم تعد هذه الغرفة موجودة.');
+    return;
+  }
+  const data = doc.data();
+  setSessionFromData(data);
+  myScore = (isHost ? data.hostScore : data.joinerScore) || 0;
+  oppScore = (isHost ? data.joinerScore : data.hostScore) || 0;
+  updateRaceBoard(data, previousScores===null);
+
+  if (isHost && data.joinerName && data.status === 'waiting') {
+    db.collection('rooms').doc(currentRoomCode).update({
+      status: 'playing', questionStartedAt: Date.now(),
+      questionDeadline: Date.now() + QUESTION_SECONDS * 1000
+    }).catch(console.error);
+  }
+  if (data.status === 'waiting') {
+    showScreen('screen-waiting');
+    document.getElementById('display-code').innerText=currentRoomCode;
+    document.getElementById('player-count').innerText=data.joinerName ? 'اكتمل الفريقان… جارٍ البدء' : 'بانتظار الفريق الآخر…';
+  } else if (data.status === 'playing') {
+    if (data.questionIndex !== currentQuestionIndex) {
+      currentQuestionIndex = data.questionIndex;
+      if (currentQuestionIndex >= 0 && currentQuestionIndex < activeQuestions.length) displayQuestion(data);
+    } else {
+      syncAnsweredState(data);
+    }
+  } else if (data.status === 'finished') {
+    showResults(data);
+  }
+}, error => {
+  console.error('Firestore listener error:', error);
+  document.getElementById('question-text').innerText='انقطع الاتصال مؤقتاً… نحاول إعادة الاتصال بالجولة.';
+});
+}
+
+function syncAnsweredState(data){
+  const field=isHost?'hostAnswered':'joinerAnswered';
+  isAnswered=!!data[field];
+  if(isAnswered){
+    clearQuestionButtons();
+    document.getElementById('question-text').innerText='تم تسجيل إجابتك ✓ بانتظار المتسابق الآخر…';
+  }
+}
+function clearQuestionButtons(){
+  document.querySelectorAll('#options-container button').forEach(b=>b.disabled=true);
+}
+
+function displayQuestion(data={}) {
+  isAnswered=false;
+  showScreen('screen-quiz');
+  const qObj=activeQuestions[currentQuestionIndex];
+  if(!qObj || !Array.isArray(qObj.options)){
+    document.getElementById('question-text').innerText='حدث خطأ في تحميل السؤال. جارٍ استعادة الجولة…';
+    console.error('Invalid question at index',currentQuestionIndex,qObj);
+    return;
+  }
+  document.getElementById('question-text').innerText=qObj.q;
+  document.getElementById('question-counter').innerText=`السؤال ${currentQuestionIndex+1} من ${activeQuestions.length}`;
+  document.getElementById('question-category').innerText=`${qObj.cat} • ${qObj.type}`;
+  const container=document.getElementById('options-container');
+  container.innerHTML='';
+  qObj.options.forEach((opt,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='option-btn'; btn.innerText=opt;
+    btn.onclick=()=>{
+      if(isAnswered)return;
+      clearQuestionButtons();
+      btn.style.borderColor='#F6C85F'; btn.style.background='#24463D';
+      submitAnswer(idx);
+    };
+    container.appendChild(btn);
+  });
+  const answerField=isHost?'hostAnswered':'joinerAnswered';
+  if(data[answerField]) syncAnsweredState(data);
+  startTimer(questionDeadline);
+}
+
+function startTimer(deadline) {
+  clearInterval(timerInterval);
+  const timerEl=document.getElementById('timer');
+  const endAt=Number(deadline)||Date.now()+QUESTION_SECONDS*1000;
+  let lastShown=null;
+  const tick=()=>{
+    const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+    timerEl.innerText=left;
+    if(left<=10 && left>0) timerEl.classList.add('warning'); else timerEl.classList.remove('warning');
+    if(left!==lastShown && left>0){playTick(left<=10?400:800);lastShown=left;}
+    if(left<=0){
+      clearInterval(timerInterval);
+      timerEl.classList.remove('warning');
+      // أي لاعب متصل يستطيع إغلاق السؤال بعد انتهاء المهلة، حتى لو كان قد أجاب بالفعل.
+      playBell();
+      recordAnswer(false,{deadlineExpired:true});
+    }
+  };
+  tick();
+  timerInterval=setInterval(tick,250);
+}
+
+async function submitAnswer(selectedIndex) {
+if (isAnswered) return;
+isAnswered = true;
+clearInterval(timerInterval);
+const correct = selectedIndex === activeQuestions[currentQuestionIndex].a;
+if(correct) playCorrect(); else playWrong();
+document.getElementById('question-text').innerText = correct ? 'إجابة صحيحة! برافو عليك 🎉' : 'إجابة غير صحيحة… شدّ حيلك في السؤال الجاي!';
+await recordAnswer(correct);
+}
+
+async function handleTimeOut() {
+if (isAnswered) return;
+isAnswered = true;
+playWrong();
+await recordAnswer(false);
+}
+
+// يسجل الإجابات داخل معاملة ذرّية، ويغلق السؤال عند إجابة الطرفين أو انتهاء المهلة المشتركة.
+async function recordAnswer(correct, options={}) {
+  const roomRef=db.collection('rooms').doc(currentRoomCode);
+  const answerField=isHost?'hostAnswered':'joinerAnswered';
+  const scoreField=isHost?'hostScore':'joinerScore';
+  try{
+    await db.runTransaction(async transaction=>{
+      const snap=await transaction.get(roomRef);
+      if(!snap.exists) throw new Error('الغرفة غير موجودة');
+      const data=snap.data();
+      if(data.status!=='playing' || data.questionIndex!==currentQuestionIndex) return;
+      const deadline=Number(data.questionDeadline)||((Number(data.questionStartedAt)||Date.now())+QUESTION_SECONDS*1000);
+      const expired=Date.now()>=deadline || !!options.deadlineExpired;
+      const alreadyAnswered=!!data[answerField];
+      if(alreadyAnswered && !expired) return;
+      const update={};
+      if(!alreadyAnswered){
+        update[answerField]=true;
+        if(correct) update[scoreField]=(data[scoreField]||0)+10;
+      }
+      const otherAnswered=isHost?data.joinerAnswered:data.hostAnswered;
+      if(expired || (otherAnswered && !alreadyAnswered)){
+        const nextIndex=data.questionIndex+1;
+        update.questionIndex=nextIndex;
+        update.hostAnswered=false;
+        update.joinerAnswered=false;
+        if(nextIndex>=activeQuestions.length){update.status='finished';}
+        else{
+          update.questionStartedAt=Date.now();
+          update.questionDeadline=Date.now()+QUESTION_SECONDS*1000;
+        }
+      }
+      if(Object.keys(update).length) transaction.update(roomRef,update);
+    });
+  }catch(error){
+    console.error('تعذر تسجيل الإجابة:',error);
+    document.getElementById('question-text').innerText='مشكلة اتصال مؤقتة… لا تغلق اللعبة، جارٍ إعادة المحاولة.';
+    setTimeout(()=>{
+      if(currentRoomCode) db.collection('rooms').doc(currentRoomCode).get().then(s=>{
+        if(s.exists && s.data().status==='playing'){
+          const d=s.data(); setSessionFromData(d);
+          if(d.questionIndex!==currentQuestionIndex){currentQuestionIndex=d.questionIndex;displayQuestion(d);}
+          else syncAnsweredState(d);
+        }
+      }).catch(console.error);
+    },1500);
+  }
+}
+
+function showResults(data) {
+clearInterval(timerInterval);
+showScreen('screen-result');
+const hostScore = data.hostScore || 0;
+const joinerScore = data.joinerScore || 0;
+let winner = 'تعادل!';
+if (hostScore > joinerScore) winner = `مبروك! فاز فريق ${data.hostName}`;
+else if (joinerScore > hostScore) winner = `مبروك! فاز فريق ${data.joinerName}`;
+else winner = `تعادل بين ${data.hostName} و${data.joinerName}`;
+document.getElementById('winner-text').innerText = winner;
+const mine=isHost?hostScore:joinerScore, theirs=isHost?joinerScore:hostScore;
+document.body.classList.remove('race-winning','race-losing');
+if(mine>theirs){document.body.classList.add('race-winning');playBigWin();}
+else if(mine<theirs){document.body.classList.add('race-losing');playWrong();}
+else playLeadChange();
+if (isHost) document.getElementById('claim-prize-btn').style.display = 'block';
+}
+
+function finishAndReturnHome(){
+  clearSavedSession();
+  if(unsubscribe){unsubscribe();unsubscribe=null;}
+  clearInterval(timerInterval);
+  currentRoomCode=null; currentQuestionIndex=-1; activeQuestions=[];
+  document.body.classList.remove('race-winning','race-losing');
+  showScreen('screen-home');
+}
+
+function claimPrize() {
+document.getElementById('claim-prize-btn').style.display = 'none';
+const randomDeg = Math.floor(360 + Math.random() * 720);
+const wheel = document.getElementById('prize-number');
+wheel.style.transform = `rotate(${randomDeg}deg)`;
+
+setTimeout(() => {
+const prize = Math.floor(Math.random() * 10) + 1;
+wheel.innerText = prize;
+confetti({
+particleCount: 150,
+spread: 70,
+origin: { y: 0.6 }
+});
+}, 3000);
+}
+</script>
+
+<div id="install-prompt" style="display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:9999;background:#102c2b;border:1px solid #F6C85F;border-radius:16px;padding:12px 14px;color:#fff;box-shadow:0 8px 30px #0008;text-align:center">
+  <div style="font-weight:800;margin-bottom:8px">ثبّت درب التحدّي على جهازك</div>
+  <button id="install-app-btn" class="btn" style="margin:0;padding:.75rem 1rem">تثبيت التطبيق</button>
+  <button id="dismiss-install-btn" class="btn btn-outline" style="margin:.5rem 0 0;padding:.55rem 1rem">ليس الآن</button>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+}
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const promptBox = document.getElementById('install-prompt');
+  if (promptBox) promptBox.style.display = 'block';
+});
+async function resumeSavedSession(){
+  if(resumeInProgress)return;
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');}catch(e){clearSavedSession();return;}
+  if(!saved || !saved.roomCode || typeof saved.isHost!=='boolean')return;
+  resumeInProgress=true;
+  currentRoomCode=String(saved.roomCode);
+  isHost=saved.isHost;
+  myTeam=saved.myTeam||'';
+  try{
+    const snap=await db.collection('rooms').doc(currentRoomCode).get();
+    if(!snap.exists){clearSavedSession();resumeInProgress=false;return;}
+    const data=snap.data();
+    if(isHost && data.hostName!==myTeam){clearSavedSession();resumeInProgress=false;return;}
+    if(!isHost && data.joinerName!==myTeam){clearSavedSession();resumeInProgress=false;return;}
+    setSessionFromData(data);
+    currentQuestionIndex=-1;
+    previousScores=null;
+    showScreen(data.status==='waiting'?'screen-waiting':data.status==='finished'?'screen-result':'screen-quiz');
+    if(data.status==='waiting')document.getElementById('display-code').innerText=currentRoomCode;
+    listenToGame();
+  }catch(error){
+    console.warn('تعذرت استعادة الجولة الآن:',error);
+    // نحتفظ ببيانات الجلسة ليتمكن المستخدم من الاستعادة عند عودة الاتصال.
+  }finally{resumeInProgress=false;}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const installBtn = document.getElementById('install-app-btn');
+  const dismissBtn = document.getElementById('dismiss-install-btn');
+  if (installBtn) installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      alert('من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.');
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('install-prompt').style.display = 'none';
+  });
+  if (dismissBtn) dismissBtn.addEventListener('click', () => {
+    document.getElementById('install-prompt').style.display = 'none';
+  });
+  setTimeout(resumeSavedSession, 400);
+});
+</script>
+</body>
+</html>
