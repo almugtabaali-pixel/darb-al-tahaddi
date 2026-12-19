@@ -1,22 +1,21 @@
 {
-  "id": "./",
-  "name": "درب التحدّي | المسابقة السودانية",
-  "short_name": "درب التحدّي",
-  "description": "مسابقة سودانية متنوعة بين فريقين",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./index.html",
+  "name": "من سيربح الذهب",
+  "short_name": "سيربح الذهب",
+  "description": "من سيربح الذهب: مسابقة سودانية مباشرة بين فريقين",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b2422",
+  "background_color": "#071411",
   "theme_color": "#0b2422",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "./icons/icon.svg",
+      "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

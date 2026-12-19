@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درب التحدّي | المسابقة السودانية المباشرة</title>
+<title>من سيربح الذهب | المسابقة السودانية</title>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -131,6 +131,27 @@ border: 2px dashed var(--accent-primary);
 cursor: pointer;
 }
 
+/* لوحة السباق المباشر بين المتسابقين */
+.race-board{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:0 0 1rem}
+.racer{background:linear-gradient(145deg,rgba(15,23,42,.96),rgba(30,41,59,.9));border:1px solid #475569;border-radius:16px;padding:.8rem .65rem;min-width:0;transition:background .45s,border-color .45s,box-shadow .45s}
+.racer-name{font-weight:900;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.35rem}
+.racer-score{font-size:1.7rem;font-weight:900;line-height:1.2}
+.racer-status{font-size:.75rem;color:#cbd5e1;min-height:1.2rem;margin:.2rem 0 .5rem}
+.track{height:12px;background:#0b1220;border-radius:99px;overflow:hidden;border:1px solid #ffffff22}
+.track-fill{height:100%;width:0;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1),background .4s}
+.racer.leading{border-color:#22c55e;box-shadow:0 0 20px #22c55e44}
+.racer.leading .track-fill{background:linear-gradient(90deg,#16a34a,#86efac)}
+.racer.trailing{border-color:#ef4444}
+.racer.trailing .track-fill{background:linear-gradient(90deg,#991b1b,#f87171)}
+.racer.tied .track-fill{background:linear-gradient(90deg,#64748b,#cbd5e1)}
+body.race-winning{background:radial-gradient(circle at 50% 0%,#16a34a66,transparent 48%),linear-gradient(145deg,#052e16,#14532d 55%,#071b1a)!important;transition:background .6s}
+body.race-losing{background:radial-gradient(circle at 50% 0%,#ef444466,transparent 48%),linear-gradient(145deg,#450a0a,#7f1d1d 55%,#180b12)!important;transition:background .6s}
+body.race-winning .container{border-color:#4ade80;box-shadow:0 0 35px #22c55e55}
+body.race-losing .container{border-color:#f87171;box-shadow:0 0 35px #ef444455}
+.race-callout{font-weight:900;border-radius:12px;padding:.55rem;margin-bottom:.75rem;background:#0f172a88;color:#fff}
+@keyframes scorePop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+.score-pop{animation:scorePop .45s ease}
+
 #timer {
 font-size: 3rem;
 font-weight: bold;
@@ -226,17 +247,35 @@ transition: transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
 .subtitle{margin-top:0;line-height:1.8}
 .field-label{display:block;text-align:right;color:#D7E5DE;margin:.5rem .25rem;font-weight:700}
 select{width:100%;box-sizing:border-box;padding:.95rem;margin-bottom:1rem;border-radius:12px;border:2px solid #334155;background:#0F172A;color:white;font-size:1rem;text-align:center}
-.btn-withdraw:hover{background:rgba(239,68,68,.12)}
 .quiz-meta{display:flex;justify-content:space-between;gap:.5rem;color:#F6C85F;font-size:.9rem;font-weight:800;margin:.6rem 0}
 .question-card{background:rgba(7,27,26,.65);border:1px solid rgba(246,200,95,.22);border-radius:18px;padding:1rem}
 .small-note{font-size:.85rem;line-height:1.7;color:#B7C8C0;margin:.5rem 0 1rem}
 @media (max-width: 600px) {
 body { padding: 0.5rem; }
-.container { padding: 1.5rem; }
+.container { padding: 1rem; }
+.race-board{gap:.45rem}.racer{padding:.65rem .5rem}.racer-name{font-size:.88rem}.racer-score{font-size:1.45rem}
 h1 { font-size: 1.6rem; }
 .room-code { font-size: 2rem; }
 }
+
+/* Gold edition visual refresh */
+:root{--bg-primary:#101a18;--bg-secondary:#172923;--accent-primary:#d6a83d;--accent-secondary:#f0d47a;--success:#39c98b}
+body{background:radial-gradient(ellipse at 50% -15%,#b58b2b55,transparent 48%),radial-gradient(circle at 8% 85%,#0d806055,transparent 32%),linear-gradient(145deg,#071411,#10251f 52%,#10151c);padding:18px}
+.container{max-width:650px;background:linear-gradient(155deg,#1b3029f5,#101b1afc);border:1px solid #d6a83d88;border-radius:28px;box-shadow:0 24px 70px #0009, inset 0 1px #fff1;position:relative;overflow:hidden}
+.container:before{content:'✦';position:absolute;top:12px;left:18px;color:#d6a83d66;font-size:28px}
+h1{background:linear-gradient(90deg,#ffe8a1,#d6a83d 48%,#fff1bd);-webkit-background-clip:text;font-size:clamp(1.8rem,6vw,2.6rem);text-shadow:0 8px 25px #d6a83d18}
+.eyebrow{color:#f3d47c}.btn{background:linear-gradient(135deg,#b78320,#f0d47a 55%,#b78320);color:#172019;box-shadow:0 7px 20px #b7832038}.btn-outline{background:transparent;border:1px solid #d6a83d;color:#f5df9b;box-shadow:none}
+input,select{border-color:#52665b;background:#0b1714}.question-card{background:linear-gradient(145deg,#102820,#0b1716);border-color:#d6a83d66}.option-btn{background:#101d19;border-color:#4a6154}.option-btn:hover{border-color:#e7bf58;background:#20392e}.race-callout{border:1px solid #d6a83d55;color:#f7dfa0}.room-code{color:#f4d477;border-color:#d6a83d;background:#101c18}
+.withdraw-btn{position:fixed;right:9px;top:46%;z-index:50;width:auto;padding:7px 10px;border-radius:9px;border:1px solid #ffffff38;background:#5b2525cc;color:#ffe1e1;font-size:11px;font-weight:800;opacity:.72;cursor:pointer}
+.withdraw-btn:active{transform:scale(.96)}
+@media(max-width:600px){.container{padding:1.15rem}.withdraw-btn{right:4px;top:auto;bottom:12px}.quiz-meta{padding-inline:8px}}
+
 </style>
+
+<meta name="theme-color" content="#0b2422">
+<meta name="description" content="من سيربح الذهب: مسابقة سودانية مباشرة بين فريقين">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 </head>
 <body>
 
@@ -260,8 +299,8 @@ const db = firebase.firestore();
 
 <div id="screen-home" class="screen active">
 <div class="eyebrow">🇸🇩 تحدّي المعرفة السودانية والعامة</div>
-<h1>درب التحدّي</h1>
-<p class="subtitle">ثقافة سودانية، تراث، تاريخ، رياضة، فن، أمثال، ألغاز ومعلومات عامة… فريق ضد فريق!</p>
+<h1>من سيربح الذهب</h1>
+<p class="subtitle">اختبر معلوماتك، نافس فريقاً آخر، واجمع النقاط في طريقك نحو الذهب!</p>
 <input type="text" id="host-name" placeholder="أدخل اسم فريقك">
 <label class="field-label" for="quiz-category">اختار نوع التحدّي</label>
 <select id="quiz-category">
@@ -275,7 +314,7 @@ const db = firebase.firestore();
 <option value="ألغاز">ألغاز وذكاء</option>
 <option value="معلومات">معلومات عامة</option>
 </select>
-<p class="small-note">كل جولة 15 سؤالاً عشوائياً، 20 ثانية للسؤال، والإجابة الصحيحة = 10 نقاط.</p>
+<p class="small-note">أكثر من 500 سؤال متنوع • 15 سؤالاً في كل جولة • 20 ثانية لكل سؤال • الإجابة الصحيحة = 10 نقاط.</p>
 <button class="btn" onclick="createRoom()">إنشاء غرفة جديدة</button>
 <button class="btn btn-outline" onclick="showScreen('screen-join')">الانضمام لغرفة</button>
 </div>
@@ -290,117 +329,6 @@ const db = firebase.firestore();
 </div>
 
 <div id="screen-waiting" class="screen">
-<h1>بانتظار الفريق الآخر...</h1>
-<p>شارك هذا الكود مع الفريق المنافس للبدء</p>
-<div class="room-code" id="display-code" onclick="copyCode()">---</div>
-<p id="player-count">جاري الاتصال...</p>
-</div>
-
-<div id="screen-quiz" class="screen">
-<div class="score-bar">
-<span>فريقك: <strong id="my-score">0</strong></span>
-<span>الخصم: <strong id="opp-score">0</strong></span>
-</div>
-<div class="quiz-meta"><span id="question-counter">السؤال 1 من 15</span><span id="question-category">التحدّي</span></div>
-<div id="timer">20</div>
-<div class="question-card"><h2 id="question-text">تحميل السؤال...</h2></div>
-<div class="options-grid" id="options-container"></div>
-<button class="btn btn-outline" id="withdraw-btn" onclick="withdrawFromGame()" style="border-color:#EF4444;color:#FCA5A5;margin-top:1rem">🚪 انسحاب من اللعبة</button>
-</div>
-
-<div id="screen-result" class="screen">
-<h1>النتيجة النهائية</h1>
-<div class="winner-display" id="winner-text">بانتظار النتيجة...</div>
-<div class="prize-wheel" id="prize-number">?</div>
-<button class="btn" id="claim-prize-btn" onclick="claimPrize()" style="display: none;">استلام الجائزة!</button>
-</div>
-</div>
-
-<script>
-const questionBank = [
-{cat:"السودان",type:"جغرافيا",q:"ما عاصمة السودان؟",options:["الخرطوم","بورتسودان","كسلا","الأبيض"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أي مدينة سودانية تقع على ساحل البحر الأحمر؟",options:["نيالا","بورتسودان","سنار","الدمازين"],a:1},
-{cat:"السودان",type:"جغرافيا",q:"ما النهران اللذان يلتقيان في الخرطوم؟",options:["النيل الأزرق والنيل الأبيض","النيل والعطبرة","الرهد والدندر","النيل والبحر الأحمر"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"في أي ولاية تقع أهرامات مروي؟",options:["ولاية نهر النيل","ولاية الجزيرة","ولاية كسلا","ولاية البحر الأحمر"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"بماذا تشتهر كسلا في منظرها الطبيعي؟",options:["جبل التاكا","جبل مرة","جبل البركل","جبل أولياء"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أين تقع محمية الدندر؟",options:["شرق السودان","شمال دارفور","ولاية الخرطوم","غرب كردفان"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أي مدينة سودانية تشتهر بالميناء البحري الرئيسي؟",options:["بورتسودان","الأبيض","كوستي","سنجة"],a:0},
-{cat:"السودان",type:"صح أم خطأ",q:"صح أم خطأ: سواكن مدينة تاريخية على ساحل البحر الأحمر.",options:["صح","خطأ"],a:0},
-{cat:"التراث",type:"مطبخ سوداني",q:"ما اسم الخبز السوداني الرقيق المصنوع غالباً من الذرة؟",options:["الكسرة","الفتة","الرقاق","التميس"],a:0},
-{cat:"التراث",type:"مشروبات",q:"ما المشروب المعروف بلونه الأحمر ويُحضّر من الكركديه؟",options:["الحلو مر","الكركدي","الآبري","التبلدي"],a:1},
-{cat:"التراث",type:"عادات",q:"ما اسم أداة تحضير القهوة السودانية؟",options:["الجبنة","البراد","الدلو","المصفاة"],a:0},
-{cat:"التراث",type:"مطبخ سوداني",q:"أي مما يلي من أشهر أكلات الفطور السوداني؟",options:["الفول","السوشي","الباييلا","التاكو"],a:0},
-{cat:"التراث",type:"تراث",q:"ما اسم رقصة شعبية سودانية معروفة في جبال النوبة؟",options:["الكمبلا","الدبكة","الفلامنكو","السالسا"],a:0},
-{cat:"التراث",type:"صح أم خطأ",q:"صح أم خطأ: الجبنة اسم لأداة تحضير القهوة في السودان.",options:["صح","خطأ"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"في أي عام نال السودان استقلاله؟",options:["1956","1945","1969","1972"],a:0},
-{cat:"التاريخ",type:"حضارة",q:"ما اسم المملكة القديمة المرتبطة بأهرامات مروي؟",options:["مملكة كوش","مملكة سبأ","مملكة الأنباط","مملكة قرطاج"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"ما اسم السلطنة التاريخية التي اتخذت سنار مركزاً لها؟",options:["سلطنة الفونج","سلطنة عُمان","الدولة الأموية","الدولة الفاطمية"],a:0},
-{cat:"التاريخ",type:"حضارة",q:"أي موقع أثري سوداني يرتبط بالملك تهارقا؟",options:["جبل البركل","أهرامات الجيزة","البتراء","قرطاج"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"ما اسم الثورة التي ارتبطت بالإمام محمد أحمد المهدي؟",options:["الثورة المهدية","الثورة الفرنسية","الثورة الصناعية","ثورة 1919"],a:0},
-{cat:"التاريخ",type:"صح أم خطأ",q:"صح أم خطأ: استقل السودان عام 1956.",options:["صح","خطأ"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"في أي عام فاز السودان بكأس الأمم الإفريقية لكرة القدم؟",options:["1970","1986","1998","2008"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"ما الناديان المعروفان بالتنافس الكروي الكبير في أم درمان؟",options:["الهلال والمريخ","الأهلي والزمالك","ليفربول ومانشستر","برشلونة وريال مدريد"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"كم لاعباً يبدأ به فريق كرة القدم داخل الملعب؟",options:["11","9","10","12"],a:0},
-{cat:"الرياضة",type:"صح أم خطأ",q:"صح أم خطأ: فاز السودان بكأس الأمم الإفريقية عام 1970.",options:["صح","خطأ"],a:0},
-{cat:"الفن",type:"موسيقى",q:"من الفنان السوداني المعروف بلقب فنان أفريقيا؟",options:["محمد وردي","عبد الحليم حافظ","صباح فخري","فريد الأطرش"],a:0},
-{cat:"الفن",type:"موسيقى",q:"من صاحب أغنية «إزيكم كيفنكم» المشهورة؟",options:["سيد خليفة","محمد الأمين","الكابلي","أبو عركي البخيت"],a:0},
-{cat:"الفن",type:"موسيقى",q:"أي فرقة سودانية نسائية اشتهرت باسم البلابل؟",options:["البلابل","الأصدقاء","العقد الفريد","طيور الجنة"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"في الكلام السوداني الدارج، كلمة «زول» تعني غالباً:",options:["شخص أو إنسان","شارع","طعام","سيارة"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ما المقصود بكلمة «هسع» في اللهجة السودانية؟",options:["الآن","غداً","أمس","بعد سنة"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ماذا تعني كلمة «كدي» في استعمال سوداني شائع؟",options:["من فضلك/لحظة أو جرّب","بعيد جداً","مستحيل","انتهى الأمر"],a:0},
-{cat:"اللغة",type:"مثل",q:"أكمل المثل: «الماعندو قديم…»",options:["ما عندو جديد","ما عندو بيت","ما عندو طريق","ما عندو كلام"],a:0},
-{cat:"ألغاز",type:"لغز",q:"شيء كلما أخذت منه كبر، ما هو؟",options:["الحفرة","البحر","الظل","الكتاب"],a:0},
-{cat:"ألغاز",type:"لغز",q:"له أسنان ولا يعض، ما هو؟",options:["المشط","الأسد","التمساح","المنشار"],a:0},
-{cat:"ألغاز",type:"لغز",q:"ما الشيء الذي يكتب ولا يقرأ؟",options:["القلم","الطالب","المعلم","الكتاب"],a:0},
-{cat:"ألغاز",type:"لغز",q:"ما العدد التالي: 2، 4، 8، 16، ؟",options:["32","24","18","20"],a:0},
-{cat:"معلومات",type:"علوم",q:"كم عدد ألوان قوس قزح التقليدية؟",options:["7","5","6","8"],a:0},
-{cat:"معلومات",type:"علوم",q:"ما الكوكب المعروف بالكوكب الأحمر؟",options:["المريخ","الزهرة","زحل","عطارد"],a:0},
-{cat:"معلومات",type:"علوم",q:"ما العضو الذي يضخ الدم في جسم الإنسان؟",options:["القلب","الرئة","الكبد","المعدة"],a:0},
-{cat:"معلومات",type:"جغرافيا",q:"ما أكبر محيط على سطح الأرض؟",options:["المحيط الهادئ","الأطلسي","الهندي","المتجمد الشمالي"],a:0},
-{cat:"معلومات",type:"صح أم خطأ",q:"صح أم خطأ: النحل يساعد في تلقيح كثير من النباتات.",options:["صح","خطأ"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"ما عاصمة ولاية الجزيرة؟",options:["ود مدني","سنار","كسلا","ربك"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أي مدينة تُعرف بمدينة الحديد والنار؟",options:["عطبرة","دنقلا","الأبيض","الجنينة"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"في أي ولاية تقع مدينة دنقلا؟",options:["الشمالية","نهر النيل","كسلا","النيل الأبيض"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"ما اسم الجبل البركاني الشهير في دارفور؟",options:["جبل مرة","جبل التاكا","جبل البركل","جبل أولياء"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أي مدينة تقع عند ملتقى النيلين؟",options:["الخرطوم","شندي","مدني","سنار"],a:0},
-{cat:"السودان",type:"مناطق",q:"مدينة الدمازين هي عاصمة أي ولاية؟",options:["النيل الأزرق","سنار","القضارف","الجزيرة"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"ما الولاية السودانية التي تشتهر بإنتاج السمسم؟",options:["القضارف","البحر الأحمر","الشمالية","الخرطوم"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أين تقع مدينة نيالا؟",options:["جنوب دارفور","شمال كردفان","النيل الأبيض","كسلا"],a:0},
-{cat:"السودان",type:"جغرافيا",q:"أي مدينة سودانية تقع على النيل الأبيض؟",options:["كوستي","بورتسودان","كسلا","حلفا"],a:0},
-{cat:"التراث",type:"مطبخ سوداني",q:"ما المكوّن الأساسي للعصيدة السودانية في صورتها الشائعة؟",options:["دقيق الذرة أو الدخن","الأرز","البطاطس","القمح الكامل فقط"],a:0},
-{cat:"التراث",type:"مشروبات",q:"ما اسم المشروب السوداني التقليدي المرتبط بشهر رمضان ويُحضّر من الذرة؟",options:["الحلو مُر","السوبيا","التمر هندي","السحلب"],a:0},
-{cat:"التراث",type:"عادات",q:"ماذا يُقدَّم غالباً للضيف في القهوة السودانية؟",options:["القهوة مع التمر أو الحلويات","الشوربة","الخبز فقط","العصير المثلج فقط"],a:0},
-{cat:"التراث",type:"أكلات",q:"ما الاسم الشائع لطبق سوداني من اللحم المجفف؟",options:["الشَرموط","الكشري","المندي","المقلوبة"],a:0},
-{cat:"التراث",type:"أدوات",q:"ما الأداة التقليدية التي تُستخدم لدق البن في السودان؟",options:["الفندك","الرحاية","المنخل","الكانون"],a:0},
-{cat:"التراث",type:"عادات",q:"ما الاسم الذي يُطلق على مجلس القهوة السوداني التقليدي؟",options:["الجبنة","الديوان","المندرة","الليوان"],a:0},
-{cat:"التراث",type:"صح أم خطأ",q:"صح أم خطأ: التبلدي من الأشجار المعروفة في السودان.",options:["صح","خطأ"],a:0},
-{cat:"التراث",type:"أكلات",q:"أي من هذه الأطعمة يُصنع غالباً من الذرة المخمرة؟",options:["الكسرة","السمبوسة","المعكرونة","الفطائر"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"ما اسم العاصمة التاريخية لمملكة الفونج؟",options:["سنار","مروي","دنقلا","سواكن"],a:0},
-{cat:"التاريخ",type:"حضارة",q:"ما الحضارة القديمة التي ارتبطت بمدينة كرمة؟",options:["حضارة كرمة","الحضارة الرومانية","الحضارة الإغريقية","حضارة قرطاج"],a:0},
-{cat:"التاريخ",type:"آثار",q:"أين يقع معبد النقعة الأثري؟",options:["ولاية نهر النيل","ولاية الجزيرة","ولاية كسلا","ولاية الخرطوم"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"من القائد المرتبط بتحرير الخرطوم في التاريخ السوداني؟",options:["الإمام المهدي","محمد علي باشا","رابح الزبير","عثمان دقنة"],a:0},
-{cat:"التاريخ",type:"تاريخ",q:"ما اسم الميناء التاريخي المعروف على ساحل البحر الأحمر؟",options:["سواكن","سنار","الأبيض","الرهد"],a:0},
-{cat:"التاريخ",type:"حضارة",q:"ما الاسم الذي أُطلق على ملوك مملكة كوش في بعض الفترات؟",options:["ملوك كوش","الفراعنة البطالمة","القياصرة","الأكاسرة"],a:0},
-{cat:"التاريخ",type:"صح أم خطأ",q:"صح أم خطأ: مملكة كوش من الممالك القديمة التي قامت في أرض السودان الحالي.",options:["صح","خطأ"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"ما اللقب الشائع لنادي الهلال السوداني؟",options:["سيد البلد","الزعيم الأحمر","العميد","الملكي"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"ما اللقب الشائع لنادي المريخ السوداني؟",options:["الزعيم","سيد البلد","النسور","الفهود"],a:0},
-{cat:"الرياضة",type:"كرة قدم",q:"ما اسم الملعب الشهير الذي يستضيف مباريات كبيرة في أم درمان؟",options:["استاد الهلال","استاد بورتسودان","استاد كسلا","استاد دنقلا"],a:0},
-{cat:"الرياضة",type:"رياضة عامة",q:"كم شوطاً في مباراة كرة القدم؟",options:["شوطان","ثلاثة أشواط","أربعة أشواط","شوط واحد"],a:0},
-{cat:"الرياضة",type:"رياضة عامة",q:"كم دقيقة زمن المباراة الأصلية في كرة القدم دون الوقت بدل الضائع؟",options:["90 دقيقة","80 دقيقة","100 دقيقة","60 دقيقة"],a:0},
-{cat:"الرياضة",type:"صح أم خطأ",q:"صح أم خطأ: يمكن للاعب أن يسجل هدفاً مباشرة من ركلة ركنية.",options:["صح","خطأ"],a:0},
-{cat:"الفن",type:"موسيقى",q:"من الفنان السوداني المعروف بأغنية «الطير المهاجر»؟",options:["محمد وردي","سيد خليفة","إبراهيم الكاشف","أحمد المصطفى"],a:0},
-{cat:"الفن",type:"موسيقى",q:"من الفنان السوداني الملقب بالعندليب الأسمر؟",options:["أحمد المصطفى","محمد الأمين","الكابلي","عبد الكريم الكابلي"],a:0},
-{cat:"الفن",type:"موسيقى",q:"أي آلة موسيقية وترية تُعد من الآلات السودانية التقليدية؟",options:["الطمبور","البيانو","الأكورديون","التشيلو"],a:0},
-{cat:"الفن",type:"موسيقى",q:"من الفنان المعروف بأغنية «سال من شعرها الذهب»؟",options:["إبراهيم الكاشف","محمد وردي","سيد خليفة","أبو عركي البخيت"],a:0},
-{cat:"الفن",type:"صح أم خطأ",q:"صح أم خطأ: البلابل فرقة غنائية سودانية.",options:["صح","خطأ"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ماذا تعني كلمة «كعب» في استعمال سوداني شائع؟",options:["سيئ أو غير جيد","جميل جداً","سريع","بعيد"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ماذا تعني كلمة «ياخ» في اللهجة السودانية؟",options:["أداة نداء أو تعبير دارج","اسم طعام","نوع لباس","اسم مدينة"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ما معنى «بَس» في كثير من السياقات السودانية؟",options:["فقط أو كفاية","غداً","كثيراً","مبكراً"],a:0},
-{cat:"اللغة",type:"مثل",q:"أكمل المثل السوداني: «الضايق عضّة…»",options:["الدبيب بخاف من جر الحبل","ما بخاف من المطر","بنسى الطعم","ما بعرف الطريق"],a:0},
-{cat:"اللغة",type:"مثل",q:"أكمل: «اليد الواحدة…»",options:["ما بتصفق","بتكتب","بتاكل","بتسافر"],a:0},
-{cat:"اللغة",type:"كلام سوداني",q:"ماذا تعني كلمة «زاتو» في كلام سوداني شائع؟",options:["نفسه أو بعينه","غداً","بعيداً","قليلاً"],a:0},
-{cat:"ألغاز",type:"لغز",q:"ما الشيء الذي له رقبة وليس له رأس؟",options:["الزجاجة","الإنسان","الحصان","الشجرة"],a:0},
-{cat:"ألغاز",type:"لغز",q:"ما الشيء الذي يسمع بلا أذن ويتكلم creen-waiting" class="screen">
 <h1>بانتظار الفريق الآخر...</h1>
 <p>شارك هذا الكود مع الفريق المنافس للبدء</p>
 <div class="room-code" id="display-code" onclick="copyCode()">---</div>
@@ -425,6 +353,7 @@ const questionBank = [
 <div class="race-callout" id="race-callout">المنافسة بدأت… ورّونا الهمة!</div>
 <div class="quiz-meta"><span id="question-counter">السؤال 1 من 15</span><span id="question-category">التحدّي</span></div>
 <div id="timer">20</div>
+<button id="withdraw-btn" class="withdraw-btn" onclick="requestWithdraw()" aria-label="الانسحاب">انسحاب</button>
 <div class="question-card"><h2 id="question-text">تحميل السؤال...</h2></div>
 <div class="options-grid" id="options-container"></div>
 </div>
@@ -480,7 +409,23 @@ const questionBank = [
 {cat:"معلومات",type:"علوم",q:"ما العضو الذي يضخ الدم في جسم الإنسان؟",options:["القلب","الرئة","الكبد","المعدة"],a:0},
 {cat:"معلومات",type:"جغرافيا",q:"ما أكبر محيط على سطح الأرض؟",options:["المحيط الهادئ","الأطلسي","الهندي","المتجمد الشمالي"],a:0},
 {cat:"معلومات",type:"صح أم خطأ",q:"صح أم خطأ: النحل يساعد في تلقيح كثير من النباتات.",options:["صح","خطأ"],a:0}
-];
+ ];
+// بنك إضافي مولّد من مسائل حسابية واضحة ومتنوعة؛ لكل سؤال معرّف ثابت لمنع تكراره.
+function buildExtraQuestions(){
+ const out=[];
+ const add=(id,q,answer,wrong,cat='ألغاز')=>out.push({id,cat,type:'تحدّي ذهني',q,options:[answer,...wrong].sort(()=>Math.random()-.5),a:0});
+ // نضبط موضع الإجابة الصحيحة بعد خلط الخيارات.
+ const push=(id,q,answer,wrong)=>{const opts=shuffled([String(answer),...wrong.map(String)]);out.push({id,cat:'ألغاز',type:'حساب وذكاء',q,options:opts,a:opts.indexOf(String(answer))});};
+ for(let a=1;a<=10;a++) for(let b=1;b<=10;b++) push(`add-${a}-${b}`,`كم يساوي ${a} + ${b}؟`,a+b,[a+b+1,Math.max(0,a+b-1),a+b+3]);
+ for(let a=11;a<=20;a++) for(let b=1;b<=10;b++) push(`sub-${a}-${b}`,`كم يساوي ${a} - ${b}؟`,a-b,[a-b+1,a-b+2,a-b-1]);
+ for(let a=2;a<=11;a++) for(let b=2;b<=11;b++) push(`mul-${a}-${b}`,`كم يساوي ${a} × ${b}؟`,a*b,[a*b+a,a*b-b,a*b+2]);
+ for(let a=2;a<=11;a++) for(let b=2;b<=11;b++) push(`div-${a}-${b}`,`كم يساوي ${a*b} ÷ ${a}؟`,b,[b+1,b+2,Math.max(1,b-1)]);
+ for(let n=2;n<=51;n++) push(`sq-${n}`,`ما ناتج تربيع العدد ${n}؟`,n*n,[n*n+1,n*n-1,n*n+10]);
+ for(let n=2;n<=31;n++) push(`cube-${n}`,`ما ناتج ${n} × ${n} × ${n}؟`,n*n*n,[n*n*n+1,n*n*n-1,n*n*n+10]);
+ return out;
+}
+questionBank.push(...buildExtraQuestions());
+questionBank.forEach((q,i)=>{if(!q.id)q.id=`base-${i+1}`;});
 
 let currentRoomCode = null;
 let isHost = false;
@@ -499,6 +444,10 @@ let resumeInProgress = false;
 const SESSION_KEY = 'darb_al_tahaddi_active_session_v2';
 const QUESTION_SECONDS = 20;
 const QUESTIONS_PER_MATCH = 15;
+const SEEN_KEY='goldQuizSeen_v1';
+function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function getSeenIds(){try{const x=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}');return new Set(x[todayKey()]||[]);}catch(e){return new Set();}}
+function markQuestionSeen(q){if(!q?.id)return;try{const x=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}');const day=todayKey();x[day]=Array.from(new Set([...(x[day]||[]),q.id]));Object.keys(x).forEach(k=>{if(k!==day)delete x[k]});localStorage.setItem(SEEN_KEY,JSON.stringify(x));}catch(e){console.warn('تعذر حفظ سجل الأسئلة',e);}}
 function saveSession(){
   if(!currentRoomCode) return;
   try{localStorage.setItem(SESSION_KEY, JSON.stringify({roomCode:currentRoomCode,isHost,myTeam}));}catch(e){console.warn('تعذر حفظ الجولة محلياً',e);}
@@ -515,8 +464,10 @@ function shuffled(list){
 }
 function makeQuestionSet(){
  const category=document.getElementById('quiz-category')?.value||'all';
- const pool=category==='all'?questionBank:questionBank.filter(q=>q.cat===category);
- return shuffled(pool).slice(0,Math.min(QUESTIONS_PER_MATCH,pool.length));
+ const seen=getSeenIds();
+ let pool=(category==='all'?questionBank:questionBank.filter(q=>q.cat===category)).filter(q=>!seen.has(q.id));
+ if(pool.length<QUESTIONS_PER_MATCH){alert('استهلكت أسئلة هذه الفئة اليوم. اختار خلطة متنوعة أو جرّب بكرة.');return [];}
+ return shuffled(pool).slice(0,QUESTIONS_PER_MATCH);
 }
 
 function initAudio() {
@@ -606,6 +557,7 @@ function updateRaceBoard(data, firstSnapshot=false){
 }
 
 function showScreen(screenId) {
+const wb=document.getElementById('withdraw-btn');if(wb)wb.style.display=screenId==='screen-quiz'?'block':'none';
 document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
 document.getElementById(screenId).classList.add('active');
 }
@@ -620,6 +572,7 @@ if (!myTeam) return alert('أدخل اسم فريقك');
 
 isHost = true;
 activeQuestions = makeQuestionSet();
+if(!activeQuestions.length)return;
 currentRoomCode = generateCode();
 saveSession();
 document.getElementById('display-code').innerText = currentRoomCode;
@@ -670,6 +623,9 @@ if (!doc.exists) return alert('الغرفة غير موجودة');
 if (doc.data().status !== 'waiting' || doc.data().joinerName) return alert('الغرفة ممتلئة أو بدأت المسابقة بالفعل');
 
 oppTeam = doc.data().hostName;
+const localSeen=getSeenIds();
+const conflict=(doc.data().quizQuestions||[]).some(q=>localSeen.has(q.id));
+if(conflict){alert('بعض أسئلة الجولة ظهرت على هذا الجهاز اليوم. اطلب من المضيف إنشاء غرفة جديدة بأسئلة مختلفة.');return;}
 await db.collection('rooms').doc(currentRoomCode).update({
 joinerName: myTeam,
 joinerScore: 0,
@@ -753,6 +709,7 @@ function displayQuestion(data={}) {
     return;
   }
   document.getElementById('question-text').innerText=qObj.q;
+  markQuestionSeen(qObj);
   document.getElementById('question-counter').innerText=`السؤال ${currentQuestionIndex+1} من ${activeQuestions.length}`;
   document.getElementById('question-category').innerText=`${qObj.cat} • ${qObj.type}`;
   const container=document.getElementById('options-container');
@@ -861,13 +818,29 @@ async function recordAnswer(correct, options={}) {
   }
 }
 
+let withdrawTapTimer=null;
+async function requestWithdraw(){
+ const btn=document.getElementById('withdraw-btn');
+ if(btn.dataset.armed==='yes'){
+  btn.dataset.armed='';btn.textContent='انسحاب';clearTimeout(withdrawTapTimer);
+  if(!currentRoomCode)return;
+  try{await db.collection('rooms').doc(currentRoomCode).update({status:'finished',forfeitBy:isHost?'host':'joiner',finishedAt:Date.now()});}
+  catch(e){console.error(e);alert('تعذر تسجيل الانسحاب بسبب الاتصال. حاول مرة أخرى.');}
+  return;
+ }
+ btn.dataset.armed='yes';btn.textContent='اضغط للتأكيد';
+ clearTimeout(withdrawTapTimer);withdrawTapTimer=setTimeout(()=>{btn.dataset.armed='';btn.textContent='انسحاب';},2200);
+}
+
 function showResults(data) {
 clearInterval(timerInterval);
 showScreen('screen-result');
 const hostScore = data.hostScore || 0;
 const joinerScore = data.joinerScore || 0;
 let winner = 'تعادل!';
-if (hostScore > joinerScore) winner = `مبروك! فاز فريق ${data.hostName}`;
+if(data.forfeitBy==='host') winner=`انسحب فريق ${data.hostName} — الفوز لفريق ${data.joinerName}`;
+else if(data.forfeitBy==='joiner') winner=`انسحب فريق ${data.joinerName} — الفوز لفريق ${data.hostName}`;
+else if (hostScore > joinerScore) winner = `مبروك! فاز فريق ${data.hostName}`;
 else if (joinerScore > hostScore) winner = `مبروك! فاز فريق ${data.joinerName}`;
 else winner = `تعادل بين ${data.hostName} و${data.joinerName}`;
 document.getElementById('winner-text').innerText = winner;
@@ -907,7 +880,7 @@ origin: { y: 0.6 }
 </script>
 
 <div id="install-prompt" style="display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:9999;background:#102c2b;border:1px solid #F6C85F;border-radius:16px;padding:12px 14px;color:#fff;box-shadow:0 8px 30px #0008;text-align:center">
-  <div style="font-weight:800;margin-bottom:8px">ثبّت درب التحدّي على جهازك</div>
+  <div style="font-weight:800;margin-bottom:8px">ثبّت من سيربح الذهب على جهازك</div>
   <button id="install-app-btn" class="btn" style="margin:0;padding:.75rem 1rem">تثبيت التطبيق</button>
   <button id="dismiss-install-btn" class="btn btn-outline" style="margin:.5rem 0 0;padding:.55rem 1rem">ليس الآن</button>
 </div>
