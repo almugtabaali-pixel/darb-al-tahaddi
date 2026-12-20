@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لعبة تحدي من سيربح الذهب</title>
+  <title>من سيربح الذهب</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,20 +24,14 @@
 
     .card {
       width: 100%;
-      max-width: 440px;
-      background: rgba(20, 38, 28, 0.9);
+      max-width: 420px;
+      background: rgba(20, 38, 28, 0.85);
       border: 1px solid rgba(245, 211, 108, 0.35);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 36px 24px;
       text-align: center;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
       position: relative;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .sparkle {
@@ -49,433 +43,50 @@
       opacity: 0.85;
     }
 
-    .badge {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(245, 211, 108, 0.14);
-      border: 1px solid rgba(245, 211, 108, 0.4);
+    h2 {
       color: #f5d36c;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    h1, h2 {
-      color: #f5d36c;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       margin-bottom: 12px;
       font-weight: 800;
-      line-height: 1.35;
     }
 
     .subtitle {
       color: #b7c4bc;
       font-size: 0.98rem;
-      margin-bottom: 24px;
-      line-height: 1.6;
+      margin-bottom: 26px;
+      line-height: 1.5;
     }
 
     .code-box {
       border: 2px dashed #e6c153;
-      background: rgba(7, 15, 10, 0.7);
+      background: rgba(7, 15, 10, 0.65);
       border-radius: 14px;
       padding: 18px;
       font-size: 2.3rem;
       font-weight: 900;
       letter-spacing: 10px;
       color: #f7d972;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
       direction: ltr;
-    }
-
-    .input-code {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(245, 211, 108, 0.55);
-      background: rgba(7, 15, 10, 0.75);
-      color: #f7d972;
-      font-size: 1.5rem;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 8px;
-      margin-bottom: 16px;
-      direction: ltr;
-      outline: none;
-    }
-
-    .input-code::placeholder {
-      color: rgba(183, 196, 188, 0.55);
-      letter-spacing: 0;
-      font-size: 1rem;
-      font-weight: 400;
-    }
-
-    .input-code:focus {
-      border-color: #f5d36c;
-      box-shadow: 0 0 0 3px rgba(245, 211, 108, 0.16);
     }
 
     .status-text {
       color: #b7c4bc;
       font-size: 0.95rem;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .notice {
-      margin-bottom: 18px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(245, 211, 108, 0.12);
-      border: 1px solid rgba(245, 211, 108, 0.35);
-      color: #f7e4a6;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .notice.error {
-      background: rgba(235, 110, 95, 0.14);
-      border-color: rgba(235, 110, 95, 0.55);
-      color: #ffb4ab;
-    }
-
-    .notice.success {
-      background: rgba(94, 204, 138, 0.14);
-      border-color: rgba(94, 204, 138, 0.5);
-      color: #a8f0c3;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f5d36c 0%, #c99e32 100%);
-      color: #102016;
-      font-size: 1.06rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(245, 211, 108, 0.65);
-      background: rgba(245, 211, 108, 0.12);
-      color: #f5d36c;
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(245, 211, 108, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .cancel-btn {
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(235, 110, 95, 0.65);
-      background: rgba(235, 110, 95, 0.14);
-      color: #ffaaa0;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .cancel-btn:hover {
-      background: rgba(235, 110, 95, 0.24);
-      transform: translateY(-1px);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .tip {
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: rgba(183, 196, 188, 0.72);
-      line-height: 1.5;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. الشاشة الرئيسية الأولى: تظهر دائماً عند فتح الرابط -->
-  <div id="home-screen" class="card">
+  <div id="waiting-screen" class="card">
     <div class="sparkle">✦</div>
-    <div class="badge">الواجهة الرئيسية</div>
-    <h1>لعبة تحدي من سيربح الذهب</h1>
-    <p class="subtitle">مرحباً بك! اختر إنشاء غرفة جديدة أو الانضمام إلى غرفة فريق آخر للبدء.</p>
-
-    <div id="home-notice" class="notice hidden"></div>
-
-    <div class="actions">
-      <button type="button" id="go-create-btn" class="btn-primary">
-        إنشاء غرفة
-      </button>
-      <button type="button" id="go-join-btn" class="btn-secondary">
-        انضمام لغرفة
-      </button>
-    </div>
-  </div>
-
-  <!-- 2. شاشة منشئ الغرفة (بانتظار الفريق الآخر) -->
-  <div id="host-waiting-screen" class="card hidden">
-    <div class="sparkle">✦</div>
-    <div class="badge">منشئ الغرفة</div>
     <h2>بانتظار الفريق الآخر...</h2>
-    <p class="subtitle">شارك هذا الكود مع الفريق المنافس للانضمام والبدء</p>
+    <p class="subtitle">شارك هذا الكود مع الفريق المنافس للبدء</p>
 
-    <div class="code-box" id="host-room-code">----</div>
+    <div class="code-box" id="room-code">6883</div>
 
-    <div id="host-notice" class="notice hidden"></div>
-    <p class="status-text" id="host-status">يمكنك إلغاء الانضمام في أي لحظة للعودة إلى الشاشة الرئيسية.</p>
-
-    <div class="actions">
-      <button type="button" id="host-cancel-btn" class="cancel-btn">
-        إلغاء الانضمام
-      </button>
-    </div>
+    <p class="status-text">بانتظار الفريق الآخر...</p>
   </div>
 
-  <!-- 3. شاشة إدخال كود الانضمام لغرفة -->
-  <div id="join-form-screen" class="card hidden">
-    <div class="sparkle">✦</div>
-    <div class="badge">الانضمام لغرفة</div>
-    <h2>انضمام لغرفة</h2>
-    <p class="subtitle">أدخل كود الغرفة المكون من 4 أرقام للانضمام إلى الفريق المنافس</p>
-
-    <div id="join-form-notice" class="notice error hidden"></div>
-
-    <input
-      type="text"
-      id="join-code-input"
-      class="input-code"
-      maxlength="4"
-      inputmode="numeric"
-      placeholder="أدخل الكود (مثال: 6883)"
-    />
-
-    <div class="actions">
-      <button type="button" id="submit-join-btn" class="btn-primary">
-        دخول الغرفة
-      </button>
-      <button type="button" id="join-form-cancel-btn" class="cancel-btn">
-        إلغاء الانضمام
-      </button>
-    </div>
-  </div>
-
-  <!-- 4. شاشة انتظار الطرف المنضم -->
-  <div id="guest-waiting-screen" class="card hidden">
-    <div class="sparkle">✦</div>
-    <div class="badge">طلب انضمام مرسل</div>
-    <h2>جاري الانضمام للغرفة...</h2>
-    <p class="subtitle">أنت الآن في انتظار بدء التحدي للغرفة رقم:</p>
-
-    <div class="code-box" id="guest-room-code">----</div>
-
-    <p class="status-text">يحق لك إلغاء الانضمام في أي لحظة، وسيتم إشعار الطرف الآخر فوراً.</p>
-
-    <div class="actions">
-      <button type="button" id="guest-cancel-btn" class="cancel-btn">
-        إلغاء الانضمام
-      </button>
-    </div>
-  </div>
-
-  <script>
-    // العناصر
-    const homeScreen = document.getElementById("home-screen");
-    const hostWaitingScreen = document.getElementById("host-waiting-screen");
-    const joinFormScreen = document.getElementById("join-form-screen");
-    const guestWaitingScreen = document.getElementById("guest-waiting-screen");
-
-    const homeNotice = document.getElementById("home-notice");
-    const hostNotice = document.getElementById("host-notice");
-    const joinFormNotice = document.getElementById("join-form-notice");
-
-    const hostRoomCodeEl = document.getElementById("host-room-code");
-    const guestRoomCodeEl = document.getElementById("guest-room-code");
-    const joinCodeInput = document.getElementById("join-code-input");
-
-    const goCreateBtn = document.getElementById("go-create-btn");
-    const goJoinBtn = document.getElementById("go-join-btn");
-    const hostCancelBtn = document.getElementById("host-cancel-btn");
-    const submitJoinBtn = document.getElementById("submit-join-btn");
-    const joinFormCancelBtn = document.getElementById("join-form-cancel-btn");
-    const guestCancelBtn = document.getElementById("guest-cancel-btn");
-
-    // حالة الجلسة الحالية (لا يتم فتح شاشة الانتظار تلقائياً عند فتح الرابط)
-    let currentRoomCode = null;
-    let currentRole = null; // "host" | "guest" | null
-
-    // قناة تواصل فورية بين التبويبات/النوافذ على نفس المتصفح لتجربة إشعار الرفض مباشرة
-    const channel = "BroadcastChannel" in window ? new BroadcastChannel("gold_game_rooms") : null;
-
-    function hideAllScreens() {
-      homeScreen.classList.add("hidden");
-      hostWaitingScreen.classList.add("hidden");
-      joinFormScreen.classList.add("hidden");
-      guestWaitingScreen.classList.add("hidden");
-    }
-
-    function showNotice(el, message, type = "info") {
-      el.textContent = message;
-      el.classList.remove("hidden", "error", "success");
-      if (type === "error") el.classList.add("error");
-      if (type === "success") el.classList.add("success");
-    }
-
-    function clearNotice(el) {
-      el.textContent = "";
-      el.classList.add("hidden");
-      el.classList.remove("error", "success");
-    }
-
-    function cleanUrl() {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      window.history.replaceState({}, document.title, base);
-    }
-
-    function showHomeScreen(message = "", type = "info") {
-      hideAllScreens();
-      homeScreen.classList.remove("hidden");
-      cleanUrl();
-      currentRoomCode = null;
-      currentRole = null;
-      clearNotice(hostNotice);
-      clearNotice(joinFormNotice);
-      if (message) {
-        showNotice(homeNotice, message, type);
-      } else {
-        clearNotice(homeNotice);
-      }
-    }
-
-    function generateRoomCode() {
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
-
-    // إرسال إشعار للطرف الآخر (يعمل محلياً بين النوافذ ويمكن ربطه بـ Firebase/WebSocket)
-    function notifyOtherParty(payload) {
-      if (channel) {
-        channel.postMessage(payload);
-      }
-      // نقطة ربط خارجية لخادمك أو Firebase إن أضفته لاحقاً
-      if (typeof window.onGoldGameSignal === "function") {
-        window.onGoldGameSignal(payload);
-      }
-    }
-
-    // 1. عند الضغط على "إنشاء غرفة"
-    goCreateBtn.addEventListener("click", () => {
-      const code = generateRoomCode();
-      currentRoomCode = code;
-      currentRole = "host";
-      hostRoomCodeEl.textContent = code;
-      clearNotice(homeNotice);
-      clearNotice(hostNotice);
-      hideAllScreens();
-      hostWaitingScreen.classList.remove("hidden");
-    });
-
-    // 2. عند الضغط على "انضمام لغرفة"
-    goJoinBtn.addEventListener("click", () => {
-      clearNotice(homeNotice);
-      clearNotice(joinFormNotice);
-      joinCodeInput.value = "";
-      hideAllScreens();
-      joinFormScreen.classList.remove("hidden");
-      joinCodeInput.focus();
-    });
-
-    // 3. عند إدخال الكود والضغط على "دخول الغرفة"
-    submitJoinBtn.addEventListener("click", () => {
-      const code = joinCodeInput.value.trim();
-      if (!/^\d{4}$/.test(code)) {
-        showNotice(joinFormNotice, "يرجى إدخال كود غرفة صحيح مكون من 4 أرقام.", "error");
-        return;
-      }
-      currentRoomCode = code;
-      currentRole = "guest";
-      guestRoomCodeEl.textContent = code;
-      hideAllScreens();
-      guestWaitingScreen.classList.remove("hidden");
-
-      notifyOtherParty({
-        type: "join_request",
-        roomCode: code,
-        from: "guest",
-      });
-    });
-
-    // دالة إلغاء الانضمام الموحدة للطرفين
-    function cancelJoinAndReturnHome() {
-      const cancelledCode = currentRoomCode;
-      const cancelledRole = currentRole;
-
-      if (cancelledCode) {
-        notifyOtherParty({
-          type: "join_rejected",
-          roomCode: cancelledCode,
-          from: cancelledRole,
-          message: "تم رفض الانضمام للغرفة.",
-        });
-      }
-
-      // تنظيف أي بيانات غرفة عالقة
-      Object.keys(localStorage).forEach((key) => {
-        if (/room|code|match|game|team|lobby|chat/i.test(key)) {
-          localStorage.removeItem(key);
-        }
-      });
-      sessionStorage.clear();
-
-      showHomeScreen("تم إلغاء الانضمام والعودة إلى الشاشة الرئيسية.", "info");
-    }
-
-    hostCancelBtn.addEventListener("click", cancelJoinAndReturnHome);
-    joinFormCancelBtn.addEventListener("click", cancelJoinAndReturnHome);
-    guestCancelBtn.addEventListener("click", cancelJoinAndReturnHome);
-
-    // استقبال إشعارات الطرف الآخر
-    if (channel) {
-      channel.addEventListener("message", (event) => {
-        const data = event.data;
-        if (!data || !currentRoomCode || data.roomCode !== currentRoomCode) return;
-
-        if (data.type === "join_rejected" && data.from !== currentRole) {
-          showHomeScreen("تم رفض الانضمام للغرفة.", "error");
-        } else if (data.type === "join_request" && currentRole === "host") {
-          showNotice(hostNotice, `وصل طلب انضمام للغرفة رقم ${data.roomCode}.`, "success");
-        }
-      });
-    }
-
-    // عند فتح الرابط مباشرة: تبدأ دائماً من الشاشة الرئيسية الأولى
-    showHomeScreen();
-  </script>
 </body>
 </html>
