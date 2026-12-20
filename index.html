@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>من سيربح الذهب - شاشة الانتظار</title>
+  <title>من سيربح الذهب - الشاشة الرئيسية الأولى وشاشة الانتظار</title>
   <style>
     * {
       box-sizing: border-box;
@@ -43,6 +43,18 @@
       opacity: 0.85;
     }
 
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 211, 108, 0.14);
+      border: 1px solid rgba(245, 211, 108, 0.4);
+      color: #f5d36c;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
     h1, h2 {
       color: #f5d36c;
       font-size: 1.7rem;
@@ -53,7 +65,7 @@
     .subtitle {
       color: #b7c4bc;
       font-size: 0.98rem;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       line-height: 1.5;
     }
 
@@ -66,7 +78,7 @@
       font-weight: 900;
       letter-spacing: 10px;
       color: #f7d972;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       direction: ltr;
     }
 
@@ -74,6 +86,16 @@
       color: #b7c4bc;
       font-size: 0.95rem;
       margin-bottom: 24px;
+    }
+
+    .notice {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 211, 108, 0.12);
+      border: 1px solid rgba(245, 211, 108, 0.35);
+      color: #f7e4a6;
+      font-size: 0.9rem;
     }
 
     .actions {
@@ -122,9 +144,9 @@
       width: 100%;
       padding: 12px 24px;
       border-radius: 12px;
-      border: 1.5px solid rgba(245, 211, 108, 0.45);
-      background: transparent;
-      color: #e6c153;
+      border: 1.5px solid rgba(235, 110, 95, 0.65);
+      background: rgba(235, 110, 95, 0.12);
+      color: #ffaaa0;
       font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
@@ -132,7 +154,7 @@
     }
 
     .cancel-btn:hover {
-      background: rgba(245, 211, 108, 0.12);
+      background: rgba(235, 110, 95, 0.22);
       transform: translateY(-1px);
     }
 
@@ -143,17 +165,26 @@
 </head>
 <body>
 
-  <!-- الشاشة الرئيسية -->
+  <!-- الشاشة الرئيسية الأولى -->
   <div id="home-screen" class="card hidden">
     <div class="sparkle">✦</div>
+    <div class="badge">الشاشة الرئيسية الأولى</div>
     <h1>من سيربح الذهب</h1>
     <p class="subtitle">اضغط لإنشاء غرفة جديدة ومشاركة الكود مع الفريق المنافس</p>
-    <button type="button" id="create-room-btn" class="btn-primary">
-      إنشاء غرفة جديدة
-    </button>
+
+    <div id="home-notice" class="notice hidden"></div>
+
+    <div class="actions">
+      <button type="button" id="create-room-btn" class="btn-primary">
+        إنشاء غرفة جديدة
+      </button>
+      <button type="button" id="resume-room-btn" class="home-btn hidden">
+        العودة إلى الغرفة الحالية
+      </button>
+    </div>
   </div>
 
-  <!-- شاشة الانتظار مع زر الرجوع للشاشة الرئيسية وزر الإلغاء -->
+  <!-- شاشة الانتظار -->
   <div id="waiting-screen" class="card">
     <div class="sparkle">✦</div>
     <h2>بانتظار الفريق الآخر...</h2>
@@ -168,7 +199,7 @@
         الرجوع للشاشة الرئيسية
       </button>
       <button type="button" id="cancel-waiting-btn" class="cancel-btn">
-        إلغاء الغرفة
+        إلغاء
       </button>
     </div>
   </div>
@@ -178,8 +209,46 @@
     const waitingScreen = document.getElementById("waiting-screen");
     const roomCodeEl = document.getElementById("room-code");
     const createRoomBtn = document.getElementById("create-room-btn");
+    const resumeRoomBtn = document.getElementById("resume-room-btn");
     const backHomeBtn = document.getElementById("back-home-btn");
     const cancelWaitingBtn = document.getElementById("cancel-waiting-btn");
+    const homeNotice = document.getElementById("home-notice");
+
+    function showNotice(message) {
+      homeNotice.textContent = message;
+      homeNotice.classList.remove("hidden");
+    }
+
+    function clearNotice() {
+      homeNotice.textContent = "";
+      homeNotice.classList.add("hidden");
+    }
+
+    function updateResumeButton() {
+      const activeCode = localStorage.getItem("active_room_code");
+      if (activeCode) {
+        resumeRoomBtn.textContent = `العودة إلى الغرفة الحالية (${activeCode})`;
+        resumeRoomBtn.classList.remove("hidden");
+      } else {
+        resumeRoomBtn.classList.add("hidden");
+      }
+    }
+
+    function showWaitingScreen() {
+      clearNotice();
+      homeScreen.classList.add("hidden");
+      waitingScreen.classList.remove("hidden");
+    }
+
+    function showFirstHomeScreen() {
+      waitingScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+      updateResumeButton();
+    }
+
+    function generateRoomCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
 
     // استعادة كود الغرفة عند التحميل إن وُجد
     const savedCode = localStorage.getItem("active_room_code");
@@ -189,41 +258,40 @@
     } else {
       roomCodeEl.textContent = "6883";
       localStorage.setItem("active_room_code", "6883");
+      localStorage.setItem("active_chat_room_id", "chat-6883");
       showWaitingScreen();
-    }
-
-    function showWaitingScreen() {
-      homeScreen.classList.add("hidden");
-      waitingScreen.classList.remove("hidden");
-    }
-
-    function showHomeScreen() {
-      waitingScreen.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-    }
-
-    function generateRoomCode() {
-      return String(Math.floor(1000 + Math.random() * 9000));
     }
 
     // إنشاء غرفة جديدة
     createRoomBtn.addEventListener("click", () => {
       const newCode = generateRoomCode();
       localStorage.setItem("active_room_code", newCode);
+      localStorage.setItem("active_chat_room_id", `chat-${newCode}`);
       roomCodeEl.textContent = newCode;
       showWaitingScreen();
     });
 
-    // دالة الرجوع للشاشة الرئيسية (تُبقي الكود أو تعود مباشرة للرئيسية)
-    function goBackToHome() {
+    // العودة إلى الغرفة الحالية من الشاشة الرئيسية الأولى
+    resumeRoomBtn.addEventListener("click", () => {
+      const activeCode = localStorage.getItem("active_room_code");
+      if (activeCode) {
+        roomCodeEl.textContent = activeCode;
+        showWaitingScreen();
+      }
+    });
+
+    // 1. زر الرجوع للشاشة الرئيسية الأولى (دون حذف الغرفة)
+    function goBackToFirstHomeScreen() {
       const cleanUrl = `${window.location.origin}${window.location.pathname}`;
       window.history.replaceState({}, document.title, cleanUrl);
-      showHomeScreen();
+      showFirstHomeScreen();
+      showNotice("عدت إلى الشاشة الرئيسية الأولى. الغرفة الحالية ما زالت محفوظة حتى تضغط إلغاء.");
     }
 
-    // دالة إلغاء الغرفة ومسح البيانات والعودة للشاشة الرئيسية
-    function cancelWaitingRoom() {
+    // 2. زر إلغاء: إلغاء اللعبة + حذف غرفة الدردشة + الرجوع للوضع الطبيعي
+    async function cancelGameAndDeleteChatRoom() {
       try {
+        // فصل أي مستمع أو اتصال فوري
         if (typeof window.roomUnsubscribe === "function") {
           window.roomUnsubscribe();
         }
@@ -231,22 +299,31 @@
           window.roomSocket.close();
         }
 
+        // استدعاء دالة حذف غرفة الدردشة من الخادم/قاعدة البيانات إن كانت معرّفة في مشروعك
+        const chatRoomId = localStorage.getItem("active_chat_room_id");
+        if (typeof window.deleteChatRoom === "function" && chatRoomId) {
+          await window.deleteChatRoom(chatRoomId);
+        }
+
+        // حذف بيانات اللعبة وغرفة الدردشة من التخزين المحلي والجلسة
         Object.keys(localStorage).forEach((key) => {
-          if (/room|code|match|game|team|lobby/i.test(key)) {
+          if (/room|code|match|game|team|lobby|chat|message/i.test(key)) {
             localStorage.removeItem(key);
           }
         });
         sessionStorage.clear();
 
+        // تنظيف الرابط
         const cleanUrl = `${window.location.origin}${window.location.pathname}`;
         window.history.replaceState({}, document.title, cleanUrl);
       } finally {
-        showHomeScreen();
+        showFirstHomeScreen();
+        showNotice("تم إلغاء اللعبة وحذف غرفة الدردشة والعودة إلى الوضع الطبيعي.");
       }
     }
 
-    backHomeBtn.addEventListener("click", goBackToHome);
-    cancelWaitingBtn.addEventListener("click", cancelWaitingRoom);
+    backHomeBtn.addEventListener("click", goBackToFirstHomeScreen);
+    cancelWaitingBtn.addEventListener("click", cancelGameAndDeleteChatRoom);
   </script>
 </body>
 </html>
