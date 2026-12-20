@@ -76,6 +76,12 @@
       margin-bottom: 24px;
     }
 
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .btn-primary {
       width: 100%;
       padding: 13px 20px;
@@ -94,12 +100,12 @@
       transform: translateY(-1px);
     }
 
-    .cancel-btn {
+    .home-btn {
       width: 100%;
       padding: 12px 24px;
       border-radius: 12px;
-      border: 1.5px solid rgba(245, 211, 108, 0.6);
-      background: transparent;
+      border: 1.5px solid rgba(245, 211, 108, 0.65);
+      background: rgba(245, 211, 108, 0.12);
       color: #f5d36c;
       font-size: 1rem;
       font-weight: 700;
@@ -107,8 +113,26 @@
       transition: background 0.2s ease, transform 0.15s ease;
     }
 
+    .home-btn:hover {
+      background: rgba(245, 211, 108, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .cancel-btn {
+      width: 100%;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 211, 108, 0.45);
+      background: transparent;
+      color: #e6c153;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
     .cancel-btn:hover {
-      background: rgba(245, 211, 108, 0.14);
+      background: rgba(245, 211, 108, 0.12);
       transform: translateY(-1px);
     }
 
@@ -129,7 +153,7 @@
     </button>
   </div>
 
-  <!-- شاشة الانتظار مع زر الإلغاء -->
+  <!-- شاشة الانتظار مع زر الرجوع للشاشة الرئيسية وزر الإلغاء -->
   <div id="waiting-screen" class="card">
     <div class="sparkle">✦</div>
     <h2>بانتظار الفريق الآخر...</h2>
@@ -139,9 +163,14 @@
 
     <p class="status-text">بانتظار الفريق الآخر...</p>
 
-    <button type="button" id="cancel-waiting-btn" class="cancel-btn">
-      إلغاء
-    </button>
+    <div class="actions">
+      <button type="button" id="back-home-btn" class="home-btn">
+        الرجوع للشاشة الرئيسية
+      </button>
+      <button type="button" id="cancel-waiting-btn" class="cancel-btn">
+        إلغاء الغرفة
+      </button>
+    </div>
   </div>
 
   <script>
@@ -149,6 +178,7 @@
     const waitingScreen = document.getElementById("waiting-screen");
     const roomCodeEl = document.getElementById("room-code");
     const createRoomBtn = document.getElementById("create-room-btn");
+    const backHomeBtn = document.getElementById("back-home-btn");
     const cancelWaitingBtn = document.getElementById("cancel-waiting-btn");
 
     // استعادة كود الغرفة عند التحميل إن وُجد
@@ -184,7 +214,14 @@
       showWaitingScreen();
     });
 
-    // دالة إلغاء الغرفة والعودة للشاشة الرئيسية
+    // دالة الرجوع للشاشة الرئيسية (تُبقي الكود أو تعود مباشرة للرئيسية)
+    function goBackToHome() {
+      const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+      window.history.replaceState({}, document.title, cleanUrl);
+      showHomeScreen();
+    }
+
+    // دالة إلغاء الغرفة ومسح البيانات والعودة للشاشة الرئيسية
     function cancelWaitingRoom() {
       try {
         if (typeof window.roomUnsubscribe === "function") {
@@ -208,6 +245,7 @@
       }
     }
 
+    backHomeBtn.addEventListener("click", goBackToHome);
     cancelWaitingBtn.addEventListener("click", cancelWaitingRoom);
   </script>
 </body>
