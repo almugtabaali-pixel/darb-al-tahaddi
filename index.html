@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>من سيربح الذهب</title>
+  <title>من سيربح الذهب 2026 | لعبة التحدي الجماعي</title>
   <style>
+    :root {
+      --bg-dark: #06100b;
+      --bg-mid: #0e2218;
+      --card-bg: rgba(16, 36, 25, 0.92);
+      --gold: #f5d36c;
+      --gold-deep: #c99e32;
+      --text-main: #f7f7f2;
+      --text-muted: #b6c4bc;
+      --danger: #e86b5c;
+      --danger-bg: rgba(232, 107, 92, 0.14);
+      --success: #5ecc8a;
+      --success-bg: rgba(94, 204, 138, 0.14);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,76 +31,1017 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1b3326 0%, #0d1a13 60%, #070e0a 100%);
-      color: #f5f5f0;
-      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245, 211, 108, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(45, 110, 72, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at top, #173324 0%, #0b1b12 58%, #050d08 100%);
+      color: var(--text-main);
+      padding: 18px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 720px;
+      margin: auto;
     }
 
     .card {
       width: 100%;
-      max-width: 420px;
-      background: rgba(20, 38, 28, 0.85);
+      background: var(--card-bg);
       border: 1px solid rgba(245, 211, 108, 0.35);
-      border-radius: 20px;
-      padding: 36px 24px;
+      border-radius: 24px;
+      padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       position: relative;
+      animation: fadeIn 0.25s ease;
     }
 
-    .sparkle {
-      color: #d9b85b;
-      font-size: 20px;
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      opacity: 0.85;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 211, 108, 0.12);
+      border: 1px solid rgba(245, 211, 108, 0.4);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .room-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 211, 108, 0.25);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      color: var(--gold);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.3;
     }
 
     h2 {
-      color: #f5d36c;
-      font-size: 1.7rem;
-      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
       font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .subtitle {
-      color: #b7c4bc;
+      color: var(--text-muted);
       font-size: 0.98rem;
-      margin-bottom: 26px;
-      line-height: 1.5;
+      line-height: 1.6;
+      margin-bottom: 22px;
     }
 
-    .code-box {
-      border: 2px dashed #e6c153;
-      background: rgba(7, 15, 10, 0.65);
-      border-radius: 14px;
-      padding: 18px;
-      font-size: 2.3rem;
-      font-weight: 900;
-      letter-spacing: 10px;
-      color: #f7d972;
-      margin-bottom: 22px;
+    .notice {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      background: rgba(245, 211, 108, 0.12);
+      border: 1px solid rgba(245, 211, 108, 0.4);
+      color: #f8e6ad;
+    }
+
+    .notice.error {
+      background: var(--danger-bg);
+      border-color: rgba(232, 107, 92, 0.6);
+      color: #ffb4ab;
+    }
+
+    .notice.success {
+      background: var(--success-bg);
+      border-color: rgba(94, 204, 138, 0.55);
+      color: #a8f0c3;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 24px 16px;
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f5d36c 0%, #c99e32 100%);
+      color: #0e1e15;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(245, 211, 108, 0.65);
+      background: rgba(245, 211, 108, 0.12);
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 211, 108, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(232, 107, 92, 0.65);
+      background: var(--danger-bg);
+      color: #ffb2a8;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-danger:hover {
+      background: rgba(232, 107, 92, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-withdraw-small {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 107, 92, 0.65);
+      background: var(--danger-bg);
+      color: #ffb2a8;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-withdraw-small:hover {
+      background: rgba(232, 107, 92, 0.28);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 211, 108, 0.45);
+      background: rgba(6, 15, 10, 0.78);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .input-field.code-input {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: var(--gold);
       direction: ltr;
     }
 
-    .status-text {
-      color: #b7c4bc;
-      font-size: 0.95rem;
+    .code-box {
+      border: 2px dashed var(--gold);
+      background: rgba(6, 15, 10, 0.72);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 10px;
+      color: #f8da74;
+      margin: 14px 0;
+      direction: ltr;
+    }
+
+    .link-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .link-box input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 211, 108, 0.35);
+      background: rgba(6, 15, 10, 0.72);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      direction: ltr;
+    }
+
+    .link-box button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 211, 108, 0.55);
+      background: rgba(245, 211, 108, 0.14);
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .score-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 211, 108, 0.25);
+    }
+
+    .score-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 211, 108, 0.1);
+    }
+
+    .score-name {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .score-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .question-box {
+      padding: 20px 16px;
+      border-radius: 16px;
+      background: rgba(6, 15, 10, 0.65);
+      border: 1px solid rgba(245, 211, 108, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .question-meta {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 211, 108, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(245, 211, 108, 0.14);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #b8f5cf;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #ffb4ab;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* نافذة تأكيد الانسحاب */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #102419;
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .edition-toggle {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 211, 108, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .edition-toggle button {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .edition-toggle button.active {
+      background: var(--gold);
+      color: #0e1e15;
     }
   </style>
 </head>
 <body>
 
-  <div id="waiting-screen" class="card">
-    <div class="sparkle">✦</div>
-    <h2>بانتظار الفريق الآخر...</h2>
-    <p class="subtitle">شارك هذا الكود مع الفريق المنافس للبدء</p>
+  <div class="app-shell">
 
-    <div class="code-box" id="room-code">6883</div>
+    <!-- 1. الشاشة الرئيسية: من سيربح الذهب (تظهر دائماً أولاً) -->
+    <section id="home-screen" class="card">
+      <div class="top-bar" style="justify-content:center;">
+        <div class="edition-toggle" role="tablist" aria-label="اختر نسخة المسابقة">
+          <button type="button" id="ed-2026" class="active">نسخة 2026</button>
+          <button type="button" id="ed-2027">نسخة 2027</button>
+        </div>
+      </div>
 
-    <p class="status-text">بانتظار الفريق الآخر...</p>
+      <h1 id="main-title">من سيربح الذهب 2026</h1>
+      <p class="subtitle">تحدي الأسئلة المباشر بين فريقين في نفس الزمن على اللابتوب أو الموبايل عبر رابط الغرفة.</p>
+
+      <div id="home-notice" class="notice hidden"></div>
+
+      <input type="text" id="player-name-input" class="input-field" placeholder="اكتب اسمك أو اسم فريقك (مثال: فريق النجوم)" maxlength="24" />
+
+      <div class="actions">
+        <button type="button" id="open-create-btn" class="btn-primary">إنشاء غرفة وتحدي منافس</button>
+        <button type="button" id="open-join-btn" class="btn-secondary">انضمام لغرفة بالكود</button>
+        <button type="button" id="quick-solo-btn" class="btn-secondary">تجربة الأسئلة مباشرة</button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة الغرفة / دعوة الانضمام (للضيف أو المنشئ) -->
+    <section id="lobby-screen" class="card hidden">
+      <div class="top-bar">
+        <span class="brand-badge" id="lobby-edition-badge">من سيربح الذهب 2026</span>
+        <span class="room-pill" id="lobby-role-pill">منشئ الغرفة</span>
+      </div>
+
+      <h2 id="lobby-heading">بانتظار الفريق الآخر...</h2>
+      <p class="subtitle" id="lobby-subtitle">شارك كود الغرفة أو الرابط المباشر مع المتسابق الثاني للانضمام في نفس اللحظة.</p>
+
+      <div class="code-box" id="lobby-room-code">----</div>
+
+      <div class="link-box" id="share-link-wrapper">
+        <input type="text" id="share-link-input" readonly />
+        <button type="button" id="copy-link-btn">نسخ الرابط</button>
+      </div>
+
+      <div id="lobby-notice" class="notice hidden"></div>
+
+      <div class="actions">
+        <button type="button" id="start-game-btn" class="btn-primary hidden">ابدأ المسابقة الآن</button>
+        <button type="button" id="cancel-join-lobby-btn" class="btn-danger">إلغاء الانضمام لهذه الغرفة</button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة إدخال كود الانضمام لغرفة -->
+    <section id="join-screen" class="card hidden">
+      <div class="top-bar">
+        <span class="brand-badge" id="join-edition-badge">من سيربح الذهب 2026</span>
+      </div>
+
+      <h2>انضمام لغرفة</h2>
+      <p class="subtitle">أدخل كود الغرفة المكون من 4 أرقام أو افتح الرابط المرسل إليك من المتسابق الآخر.</p>
+
+      <div id="join-notice" class="notice error hidden"></div>
+
+      <input type="text" id="join-code-input" class="input-field code-input" maxlength="4" inputmode="numeric" placeholder="6883" />
+
+      <div class="actions">
+        <button type="button" id="confirm-join-btn" class="btn-primary">دخول الغرفة</button>
+        <button type="button" id="cancel-join-form-btn" class="btn-danger">إلغاء الانضمام لهذه الغرفة</button>
+      </div>
+    </section>
+
+    <!-- 4. شاشة اللعبة المباشرة (الأسئلة والتنافس) -->
+    <section id="game-screen" class="card hidden">
+      <div class="top-bar">
+        <span class="brand-badge" id="game-edition-badge">من سيربح الذهب 2026</span>
+        <span class="room-pill" id="game-room-pill">غرفة: ----</span>
+        <button type="button" id="game-withdraw-btn" class="btn-withdraw-small">انسحاب</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-card active" id="score-card-host">
+          <div class="score-name" id="score-name-host">الفريق الأول</div>
+          <div class="score-val" id="score-val-host">0</div>
+        </div>
+        <div class="score-card" id="score-card-guest">
+          <div class="score-name" id="score-name-guest">الفريق الثاني</div>
+          <div class="score-val" id="score-val-guest">0</div>
+        </div>
+      </div>
+
+      <div id="game-notice" class="notice hidden"></div>
+
+      <div class="question-box">
+        <div class="question-meta" id="question-meta">السؤال 1 من 5</div>
+        <div class="question-text" id="question-text">جاري تحميل السؤال...</div>
+      </div>
+
+      <div class="grid-2" id="options-grid"></div>
+
+      <div class="actions">
+        <button type="button" id="next-question-btn" class="btn-primary hidden">السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- 5. شاشة النتيجة النهائية / إعلان الفوز -->
+    <section id="result-screen" class="card hidden">
+      <div class="top-bar" style="justify-content:center;">
+        <span class="brand-badge" id="result-edition-badge">من سيربح الذهب 2026</span>
+      </div>
+
+      <h1 id="result-title">انتهت المسابقة!</h1>
+      <p class="subtitle" id="result-subtitle"></p>
+
+      <div class="scoreboard">
+        <div class="score-card">
+          <div class="score-name" id="final-name-host">الفريق الأول</div>
+          <div class="score-val" id="final-val-host">0</div>
+        </div>
+        <div class="score-card">
+          <div class="score-name" id="final-name-guest">الفريق الثاني</div>
+          <div class="score-val" id="final-val-guest">0</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="back-to-home-btn" class="btn-primary">العودة إلى الشاشة الرئيسية</button>
+      </div>
+    </section>
+
   </div>
 
+  <!-- نافذة طلب الانسحاب للطرف الآخر -->
+  <div id="withdraw-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>طلب انسحاب من المسابقة</h2>
+      <p class="subtitle" id="withdraw-modal-text">الفريق الثاني يريد الانسحاب من الجيم. عند الضغط على «موافق» سيتم إنهاء اللعبة وإعلان فوزك.</p>
+      <div class="actions">
+        <button type="button" id="accept-withdraw-btn" class="btn-primary">موافق (إعلان فوزي)</button>
+        <button type="button" id="reject-withdraw-btn" class="btn-secondary">رفض الاستمرار</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // بنك الأسئلة
+    const QUESTIONS = [
+      {
+        q: "ما هي أكبر قارة في العالم من حيث المساحة؟",
+        options: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الجنوبية"],
+        answer: 1
+      },
+      {
+        q: "ما هو العنصر الكيميائي الذي يُرمز له بالرمز (Au)؟",
+        options: ["الفضة", "النحاس", "الذهب", "الألمنيوم"],
+        answer: 2
+      },
+      {
+        q: "كم عدد لاعبي كرة القدم في الفريق الواحد داخل الملعب؟",
+        options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"],
+        answer: 2
+      },
+      {
+        q: "أي مدينة تُعرف باسم «عاصمة النيلين»؟",
+        options: ["القاهرة", "الخرطوم", "أديس أبابا", "جوبا"],
+        answer: 1
+      },
+      {
+        q: "ما هو الكوكب المعروف بالكوكب الأحمر؟",
+        options: ["الزهرة", "المريخ", "المشتري", "عطارد"],
+        answer: 1
+      }
+    ];
+
+    // الحالة
+    let selectedEdition = "2026";
+    let currentRoomCode = null;
+    let currentRole = null; // "host" | "guest" | "solo"
+    let playerName = "الفريق الأول";
+    let hostName = "الفريق الأول";
+    let guestName = "الفريق الثاني";
+    let hostScore = 0;
+    let guestScore = 0;
+    let currentQuestionIndex = 0;
+    let answeredThisRound = false;
+    let pendingWithdrawFrom = null;
+
+    // قناة تزامن فورية بين التبويبات/النوافذ (ونقطة ربط خارجية للخادم/Firebase للعمل عبر أجهزة مختلفة)
+    const channel = "BroadcastChannel" in window ? new BroadcastChannel("gold_quiz_2026_2027") : null;
+
+    // العناصر
+    const screens = {
+      home: document.getElementById("home-screen"),
+      lobby: document.getElementById("lobby-screen"),
+      join: document.getElementById("join-screen"),
+      game: document.getElementById("game-screen"),
+      result: document.getElementById("result-screen")
+    };
+
+    const ed2026Btn = document.getElementById("ed-2026");
+    const ed2027Btn = document.getElementById("ed-2027");
+    const mainTitle = document.getElementById("main-title");
+    const homeNotice = document.getElementById("home-notice");
+    const lobbyNotice = document.getElementById("lobby-notice");
+    const joinNotice = document.getElementById("join-notice");
+    const gameNotice = document.getElementById("game-notice");
+    const playerNameInput = document.getElementById("player-name-input");
+    const joinCodeInput = document.getElementById("join-code-input");
+    const lobbyRoomCode = document.getElementById("lobby-room-code");
+    const shareLinkInput = document.getElementById("share-link-input");
+    const shareLinkWrapper = document.getElementById("share-link-wrapper");
+    const startGameBtn = document.getElementById("start-game-btn");
+    const withdrawModal = document.getElementById("withdraw-modal");
+    const withdrawModalText = document.getElementById("withdraw-modal-text");
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+    }
+
+    function setNotice(el, message, type = "info") {
+      if (!message) {
+        el.textContent = "";
+        el.classList.add("hidden");
+        el.classList.remove("error", "success");
+        return;
+      }
+      el.textContent = message;
+      el.classList.remove("hidden", "error", "success");
+      if (type === "error") el.classList.add("error");
+      if (type === "success") el.classList.add("success");
+    }
+
+    function updateEditionUI() {
+      const label = `من سيربح الذهب ${selectedEdition}`;
+      mainTitle.textContent = label;
+      document.title = `${label} | لعبة التحدي الجماعي`;
+      document.getElementById("lobby-edition-badge").textContent = label;
+      document.getElementById("join-edition-badge").textContent = label;
+      document.getElementById("game-edition-badge").textContent = label;
+      document.getElementById("result-edition-badge").textContent = label;
+      ed2026Btn.classList.toggle("active", selectedEdition === "2026");
+      ed2027Btn.classList.toggle("active", selectedEdition === "2027");
+    }
+
+    ed2026Btn.addEventListener("click", () => { selectedEdition = "2026"; updateEditionUI(); });
+    ed2027Btn.addEventListener("click", () => { selectedEdition = "2027"; updateEditionUI(); });
+
+    function generateRoomCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function buildShareUrl(code) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?room=${code}&ed=${selectedEdition}`;
+    }
+
+    function cleanUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      window.history.replaceState({}, document.title, base);
+    }
+
+    function sendSignal(payload) {
+      if (channel) {
+        channel.postMessage(payload);
+      }
+      if (typeof window.onGoldQuizSignal === "function") {
+        window.onGoldQuizSignal(payload);
+      }
+    }
+
+    function goHome(message = "", type = "info") {
+      withdrawModal.classList.add("hidden");
+      pendingWithdrawFrom = null;
+      currentRoomCode = null;
+      currentRole = null;
+      cleanUrl();
+      showScreen("home");
+      setNotice(homeNotice, message, type);
+      setNotice(lobbyNotice, "");
+      setNotice(joinNotice, "");
+      setNotice(gameNotice, "");
+    }
+
+    // 1. إنشاء غرفة جديدة
+    document.getElementById("open-create-btn").addEventListener("click", () => {
+      playerName = playerNameInput.value.trim() || "الفريق الأول";
+      hostName = playerName;
+      guestName = "الفريق الثاني";
+      currentRole = "host";
+      currentRoomCode = generateRoomCode();
+      lobbyRoomCode.textContent = currentRoomCode;
+      document.getElementById("lobby-role-pill").textContent = "منشئ الغرفة";
+      document.getElementById("lobby-heading").textContent = "بانتظار الفريق الآخر...";
+      document.getElementById("lobby-subtitle").textContent = "شارك كود الغرفة أو الرابط المباشر مع المتسابق الثاني للانضمام في نفس الزمن.";
+      shareLinkWrapper.classList.remove("hidden");
+      shareLinkInput.value = buildShareUrl(currentRoomCode);
+      startGameBtn.classList.remove("hidden");
+      setNotice(lobbyNotice, "يمكنك نسخ الرابط أو إلغاء الانضمام في أي لحظة.");
+      showScreen("lobby");
+    });
+
+    // نسخ الرابط
+    document.getElementById("copy-link-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareLinkInput.value);
+        setNotice(lobbyNotice, "تم نسخ رابط الغرفة بنجاح!", "success");
+      } catch {
+        shareLinkInput.select();
+        document.execCommand("copy");
+        setNotice(lobbyNotice, "تم نسخ رابط الغرفة!", "success");
+      }
+    });
+
+    // 2. فتح شاشة الانضمام لغرفة
+    document.getElementById("open-join-btn").addEventListener("click", () => {
+      playerName = playerNameInput.value.trim() || "الفريق الثاني";
+      joinCodeInput.value = "";
+      setNotice(joinNotice, "");
+      showScreen("join");
+      joinCodeInput.focus();
+    });
+
+    // تجربة الأسئلة مباشرة
+    document.getElementById("quick-solo-btn").addEventListener("click", () => {
+      playerName = playerNameInput.value.trim() || "المتسابق";
+      hostName = playerName;
+      guestName = "التحدي الفردي";
+      currentRole = "solo";
+      currentRoomCode = "SOLO";
+      startMatch();
+    });
+
+    // تأكيد الانضمام لغرفة
+    function joinRoomByCode(code) {
+      if (!/^\d{4}$/.test(code)) {
+        setNotice(joinNotice, "يرجى إدخال كود غرفة صحيح مكون من 4 أرقام.", "error");
+        return;
+      }
+      guestName = playerNameInput.value.trim() || "الفريق الثاني";
+      currentRole = "guest";
+      currentRoomCode = code;
+      lobbyRoomCode.textContent = code;
+      document.getElementById("lobby-role-pill").textContent = "الفريق المنضم";
+      document.getElementById("lobby-heading").textContent = "تم إرسال طلب الانضمام";
+      document.getElementById("lobby-subtitle").textContent = "بانتظار بدء المسابقة من منشئ الغرفة...";
+      shareLinkWrapper.classList.add("hidden");
+      startGameBtn.classList.add("hidden");
+      setNotice(lobbyNotice, "يمكنك الضغط على «إلغاء الانضمام لهذه الغرفة» في أي لحظة للعودة إلى الشاشة الرئيسية.");
+      showScreen("lobby");
+
+      sendSignal({
+        type: "join_request",
+        roomCode: code,
+        from: "guest",
+        name: guestName,
+        edition: selectedEdition
+      });
+    }
+
+    document.getElementById("confirm-join-btn").addEventListener("click", () => {
+      joinRoomByCode(joinCodeInput.value.trim());
+    });
+
+    // إلغاء الانضمام في مرحلة الغرف -> يرجع للشاشة الرئيسية
+    function cancelLobbyJoin() {
+      if (currentRoomCode && currentRoomCode !== "SOLO") {
+        sendSignal({
+          type: "join_cancelled",
+          roomCode: currentRoomCode,
+          from: currentRole,
+          name: currentRole === "host" ? hostName : guestName
+        });
+      }
+      goHome("تم إلغاء الانضمام لهذه الغرفة والعودة إلى الشاشة الرئيسية لـ من سيربح الذهب.", "info");
+    }
+
+    document.getElementById("cancel-join-lobby-btn").addEventListener("click", cancelLobbyJoin);
+    document.getElementById("cancel-join-form-btn").addEventListener("click", () => {
+      goHome("تم إلغاء الانضمام والعودة إلى الشاشة الرئيسية لـ من سيربح الذهب.", "info");
+    });
+
+    // بدء المسابقة
+    function startMatch() {
+      hostScore = 0;
+      guestScore = 0;
+      currentQuestionIndex = 0;
+      answeredThisRound = false;
+      document.getElementById("game-room-pill").textContent = `غرفة: ${currentRoomCode}`;
+      document.getElementById("score-name-host").textContent = hostName;
+      document.getElementById("score-name-guest").textContent = guestName;
+      updateScoresUI();
+      setNotice(gameNotice, "");
+      showScreen("game");
+      renderQuestion();
+    }
+
+    startGameBtn.addEventListener("click", () => {
+      startMatch();
+      sendSignal({
+        type: "start_game",
+        roomCode: currentRoomCode,
+        from: "host",
+        hostName,
+        guestName,
+        edition: selectedEdition
+      });
+    });
+
+    function updateScoresUI() {
+      document.getElementById("score-val-host").textContent = hostScore;
+      document.getElementById("score-val-guest").textContent = guestScore;
+    }
+
+    function renderQuestion() {
+      answeredThisRound = false;
+      const item = QUESTIONS[currentQuestionIndex];
+      document.getElementById("question-meta").textContent = `السؤال ${currentQuestionIndex + 1} من ${QUESTIONS.length}`;
+      document.getElementById("question-text").textContent = item.q;
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+      document.getElementById("next-question-btn").classList.add("hidden");
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => selectAnswer(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx) {
+      if (answeredThisRound) return;
+      answeredThisRound = true;
+      const item = QUESTIONS[currentQuestionIndex];
+      const buttons = document.querySelectorAll("#options-grid .option-btn");
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.answer) btn.classList.add("correct");
+        else if (i === idx) btn.classList.add("wrong");
+      });
+
+      const isCorrect = idx === item.answer;
+      if (isCorrect) {
+        if (currentRole === "guest") guestScore += 100;
+        else hostScore += 100;
+        setNotice(gameNotice, "إجابة صحيحة! +100 نقطة", "success");
+      } else {
+        setNotice(gameNotice, "إجابة غير صحيحة.", "error");
+      }
+
+      updateScoresUI();
+
+      if (currentRoomCode && currentRoomCode !== "SOLO") {
+        sendSignal({
+          type: "score_update",
+          roomCode: currentRoomCode,
+          from: currentRole,
+          hostScore,
+          guestScore
+        });
+      }
+
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        document.getElementById("next-question-btn").classList.remove("hidden");
+      } else {
+        setTimeout(() => showResults("انتهت جميع الأسئلة!"), 900);
+      }
+    }
+
+    document.getElementById("next-question-btn").addEventListener("click", () => {
+      currentQuestionIndex++;
+      setNotice(gameNotice, "");
+      renderQuestion();
+      if (currentRoomCode && currentRoomCode !== "SOLO") {
+        sendSignal({
+          type: "next_question",
+          roomCode: currentRoomCode,
+          from: currentRole,
+          questionIndex: currentQuestionIndex
+        });
+      }
+    });
+
+    function showResults(reasonText) {
+      withdrawModal.classList.add("hidden");
+      document.getElementById("final-name-host").textContent = hostName;
+      document.getElementById("final-name-guest").textContent = guestName;
+      document.getElementById("final-val-host").textContent = hostScore;
+      document.getElementById("final-val-guest").textContent = guestScore;
+
+      let title = "تعادل بين الفريقين!";
+      if (hostScore > guestScore) title = `فاز ${hostName}!`;
+      else if (guestScore > hostScore) title = `فاز ${guestName}!`;
+
+      document.getElementById("result-title").textContent = title;
+      document.getElementById("result-subtitle").textContent = reasonText;
+      showScreen("result");
+    }
+
+    function showWithdrawVictory(winnerName, loserName) {
+      withdrawModal.classList.add("hidden");
+      document.getElementById("final-name-host").textContent = hostName;
+      document.getElementById("final-name-guest").textContent = guestName;
+      document.getElementById("final-val-host").textContent = hostScore;
+      document.getElementById("final-val-guest").textContent = guestScore;
+      document.getElementById("result-title").textContent = `🏆 فوز ${winnerName}!`;
+      document.getElementById("result-subtitle").textContent = `تمت الموافقة على انسحاب ${loserName} وإعلان فوز ${winnerName}.`;
+      showScreen("result");
+    }
+
+    // زر الانسحاب في أي مرحلة من مراحل اللعبة
+    document.getElementById("game-withdraw-btn").addEventListener("click", () => {
+      if (currentRole === "solo") {
+        goHome("تم الانسحاب من الجولة التجريبية والعودة إلى الشاشة الرئيسية.", "info");
+        return;
+      }
+
+      setNotice(gameNotice, "تم إرسال طلب الانسحاب إلى الطرف الآخر... بانتظار موافقته.", "error");
+      sendSignal({
+        type: "withdraw_request",
+        roomCode: currentRoomCode,
+        from: currentRole,
+        name: currentRole === "host" ? hostName : guestName
+      });
+    });
+
+    // قبول طلب الانسحاب من الطرف الآخر -> إعلان الفوز
+    document.getElementById("accept-withdraw-btn").addEventListener("click", () => {
+      const loserRole = pendingWithdrawFrom;
+      const loserName = loserRole === "host" ? hostName : guestName;
+      const winnerName = currentRole === "host" ? hostName : guestName;
+
+      sendSignal({
+        type: "withdraw_accepted",
+        roomCode: currentRoomCode,
+        from: currentRole,
+        winnerName,
+        loserName
+      });
+
+      showWithdrawVictory(winnerName, loserName);
+    });
+
+    document.getElementById("reject-withdraw-btn").addEventListener("click", () => {
+      withdrawModal.classList.add("hidden");
+      sendSignal({
+        type: "withdraw_rejected",
+        roomCode: currentRoomCode,
+        from: currentRole
+      });
+    });
+
+    document.getElementById("back-to-home-btn").addEventListener("click", () => goHome());
+
+    // استقبال الإشارات الفورية بين الطرفين
+    if (channel) {
+      channel.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || !currentRoomCode || data.roomCode !== currentRoomCode) return;
+
+        if (data.type === "join_request" && currentRole === "host") {
+          guestName = data.name || "الفريق الثاني";
+          setNotice(lobbyNotice, `انضم «${guestName}» إلى الغرفة! يمكنك الضغط على «ابدأ المسابقة الآن».`, "success");
+        } else if (data.type === "join_cancelled" && data.from !== currentRole) {
+          goHome("قام الطرف الآخر بإلغاء الانضمام لهذه الغرفة.", "error");
+        } else if (data.type === "start_game" && currentRole === "guest") {
+          hostName = data.hostName || "الفريق الأول";
+          guestName = data.guestName || guestName;
+          if (data.edition) {
+            selectedEdition = data.edition;
+            updateEditionUI();
+          }
+          startMatch();
+        } else if (data.type === "score_update" && data.from !== currentRole) {
+          hostScore = data.hostScore;
+          guestScore = data.guestScore;
+          updateScoresUI();
+        } else if (data.type === "next_question" && data.from !== currentRole) {
+          currentQuestionIndex = data.questionIndex;
+          renderQuestion();
+        } else if (data.type === "withdraw_request" && data.from !== currentRole) {
+          pendingWithdrawFrom = data.from;
+          withdrawModalText.textContent = `الفريق الآخر (${data.name || "المنافس"}) يريد الانسحاب من الجيم. عند الضغط على «موافق» سيتم إنهاء اللعبة وإعلان فوزك.`;
+          withdrawModal.classList.remove("hidden");
+        } else if (data.type === "withdraw_accepted") {
+          showWithdrawVictory(data.winnerName, data.loserName);
+        } else if (data.type === "withdraw_rejected" && data.from !== currentRole) {
+          setNotice(gameNotice, "رفض الطرف الآخر طلب الانسحاب، المسابقة مستمرة.", "info");
+        }
+      });
+    }
+
+    // قراءة كود الغرفة من الرابط إن وُجد عند الفتح (?room=6883&ed=2026)
+    const params = new URLSearchParams(window.location.search);
+    const urlEdition = params.get("ed");
+    const urlRoom = params.get("room");
+    if (urlEdition === "2026" || urlEdition === "2027") {
+      selectedEdition = urlEdition;
+    }
+    updateEditionUI();
+
+    if (urlRoom && /^\d{4}$/.test(urlRoom)) {
+      joinCodeInput.value = urlRoom;
+      setNotice(homeNotice, `تم فتح رابط الغرفة رقم ${urlRoom}. اضغط «انضمام لغرفة بالكود» للمتابعة أو ألغِ الانضمام.`, "info");
+    }
+  </script>
 </body>
 </html>
